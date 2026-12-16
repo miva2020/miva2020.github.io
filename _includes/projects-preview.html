@@ -19,6 +19,9 @@
           {% include project-item.html project=project %}
         {% endfor %}
       </div>
+      <p class="section-note">
+        <a href="{{ '/projects/' | relative_url }}">全部项目 →</a>
+      </p>
     {% else %}
       <p class="empty-state">暂无项目</p>
     {% endif %}

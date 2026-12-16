@@ -13,6 +13,9 @@
           {% include post-item.html post=post %}
         {% endfor %}
       </div>
+      <p class="section-note">
+        <a href="{{ '/writing/' | relative_url }}">全部文章 →</a>
+      </p>
     {% else %}
       <p class="empty-state">暂无文章</p>
     {% endif %}

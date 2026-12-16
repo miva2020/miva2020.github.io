@@ -1,18 +1,24 @@
 <!-- ============================================================
      _includes/growth.html — 「03 / GROWTH」成长轨迹
      数据源：_data/growth.yml，按数组顺序渲染。
+     参数：limit（可选，显示条数；首页传 3，不传则全部显示）
      每行 markup 在 _includes/growth-item.html，与 /growth/ 页面共用。
      ============================================================ -->
+{% assign growth_limit = include.limit | default: 99 %}
+
 <section class="section" id="growth">
   <div class="container">
     {% include section-head.html index="03" label="GROWTH" title="成长轨迹" %}
 
     {% if site.data.growth and site.data.growth.size > 0 %}
       <div class="entry-list">
-        {% for stage in site.data.growth %}
+        {% for stage in site.data.growth limit:growth_limit %}
           {% include growth-item.html stage=stage %}
         {% endfor %}
       </div>
+      <p class="section-note">
+        <a href="{{ '/growth/' | relative_url }}">全部经历 →</a>
+      </p>
     {% else %}
       <p class="empty-state">暂无记录</p>
     {% endif %}

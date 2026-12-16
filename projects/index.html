@@ -5,3 +5,15 @@ kicker: 02 / SELECTED WORK
 lead: TODO：一句话说明这些项目在解决什么问题，例如「都是围绕客服场景的效率工具」。
 description: 全部项目与关键成果。
 ---
+
+{% assign all_projects = site.data.projects | sort: "order" %}
+
+{% if all_projects.size > 0 %}
+  <div class="entry-list">
+    {% for project in all_projects %}
+      {% include project-item.html project=project highlight_limit=99 %}
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty-state">暂无项目</p>
+{% endif %}

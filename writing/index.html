@@ -5,3 +5,19 @@ kicker: 04 / WRITING
 lead: TODO：一句话说明这里写什么，例如「把踩过的坑整理成能复用的笔记」。
 description: 按年份归档的全部文章。
 ---
+
+{% if site.posts.size > 0 %}
+  {% assign years = site.posts | group_by_exp: "post", "post.date | date: '%Y'" %}
+  {% for year in years %}
+    <section class="year-block">
+      <h2 class="year-heading">{{ year.name }}</h2>
+      <div class="entry-list">
+        {% for post in year.items %}
+          {% include post-item.html post=post %}
+        {% endfor %}
+      </div>
+    </section>
+  {% endfor %}
+{% else %}
+  <p class="empty-state">暂无文章</p>
+{% endif %}

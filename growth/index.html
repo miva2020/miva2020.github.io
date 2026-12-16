@@ -5,3 +5,13 @@ kicker: 03 / GROWTH
 lead: TODO：一句话说明这条时间线关注什么，例如「只记录改变了做事方式的节点」。
 description: 按时间排列的工作与学习节点。
 ---
+
+{% if site.data.growth and site.data.growth.size > 0 %}
+  <div class="entry-list">
+    {% for stage in site.data.growth %}
+      {% include growth-item.html stage=stage %}
+    {% endfor %}
+  </div>
+{% else %}
+  <p class="empty-state">暂无记录</p>
+{% endif %}
