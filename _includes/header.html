@@ -17,7 +17,7 @@
       <ul class="nav-list">
         {% assign nav_items = site.data.navigation | sort: "weight" %}
         {% for item in nav_items %}
-          <li><a href="{{ item.url | relative_url }}">{{ item.label }}</a></li>
+          <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.label }}</a></li>
         {% endfor %}
       </ul>
     </nav>
