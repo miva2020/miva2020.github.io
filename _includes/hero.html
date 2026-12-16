@@ -1,14 +1,36 @@
 <!-- ============================================================
-     _includes/hero.html — 个人简介区
-     圆形头像占位（取姓名首字）+ 姓名 + 一句话介绍 + 社交链接（# 占位）。
+     _includes/hero.html — 首屏
+     组成：身份小标（姓名英文 · 岗位 · 城市）→ 主标题（一句话）→ 补充说明
+           → 手写体签名 → 文字社交链接 → 数字条。
+     数据源：_data/profile.yml；数字条见 _includes/stats.html。
+     排版：全站左对齐，不使用头像与阴影。
      ============================================================ -->
 <section class="hero container">
-  <div class="avatar" aria-hidden="true">{{ site.author.name | slice: 0 }}</div>
-  <h1>{{ site.author.name }}</h1>
-  <p class="bio">{{ site.author.bio }}</p>
-  <nav class="social" aria-label="社交链接">
-    <a href="{{ site.author.github }}" aria-label="GitHub" title="GitHub">🐙</a>
-    <a href="{{ site.author.wechat }}" aria-label="微信" title="微信">💬</a>
-    <a href="{{ site.author.email }}" aria-label="邮箱" title="邮箱">✉️</a>
-  </nav>
+  <span class="kicker">
+    {{ site.data.profile.name_en | default: 'NOTES' }} · {{ site.data.profile.role }} · {{ site.data.profile.location }}
+  </span>
+
+  <h1>{{ site.data.profile.tagline }}</h1>
+
+  {% if site.data.profile.bio %}
+    <p class="bio">{{ site.data.profile.bio }}</p>
+  {% endif %}
+
+  {% if site.data.profile.signature %}
+    <p class="signature">{{ site.data.profile.signature }}</p>
+  {% endif %}
+
+  <ul class="social">
+    {% if site.data.profile.social.github and site.data.profile.social.github != "#" %}
+      <li><a href="{{ site.data.profile.social.github }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    {% endif %}
+    {% if site.data.profile.social.email and site.data.profile.social.email != "#" %}
+      <li><a href="mailto:{{ site.data.profile.social.email }}">邮箱</a></li>
+    {% endif %}
+    {% if site.data.profile.social.wechat and site.data.profile.social.wechat != "#" %}
+      <li><span>微信 {{ site.data.profile.social.wechat }}</span></li>
+    {% endif %}
+  </ul>
+
+  {% include stats.html %}
 </section>

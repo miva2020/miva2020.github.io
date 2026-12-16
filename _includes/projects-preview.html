@@ -1,28 +1,79 @@
 <!-- ============================================================
-     _includes/projects-preview.html — 项目作品卡片列表
-     从 _data/projects.yml 读取，每张卡片：
-     名称 + 描述 + 技术栈标签（彩色小标签）+ GitHub 链接按钮。
-     添加新项目只需在 _data/projects.yml 末尾追加一项。
+     _includes/projects-preview.html — 「02 / SELECTED WORK」精选项目
+     数据源：_data/projects.yml
+     规则：只渲染 featured: true 的项目并按 order 排序；若无 featured，回退为全部项目。
+     每条：左侧年份/角色/状态，右侧名称 + 摘要 + 关键数字 + 2 条亮点 + 技术栈 + 链接。
+     repo/demo 为 # 或空时不渲染链接。
      ============================================================ -->
-<section class="section container">
-  <h2 class="section-title">项目作品</h2>
+{% assign featured_projects = site.data.projects | where: "featured", true | sort: "order" %}
+{% if featured_projects.size == 0 %}
+  {% assign featured_projects = site.data.projects | sort: "order" %}
+{% endif %}
 
-  {% if site.data.projects and site.data.projects.size > 0 %}
-    <div class="grid grid-2">
-      {% for project in site.data.projects %}
-        <article class="card project-card">
-          <h3 class="project-name">{{ project.name }}</h3>
-          <p class="project-desc">{{ project.description }}</p>
-          <div class="tag-list">
-            {% for tag in project.tags %}
-              <span class="tag">{{ tag }}</span>
-            {% endfor %}
-          </div>
-          <a class="repo-btn" href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">GitHub →</a>
-        </article>
-      {% endfor %}
-    </div>
-  {% else %}
-    <p class="empty-state">暂无项目</p>
-  {% endif %}
+<section class="section" id="work">
+  <div class="container">
+    {% include section-head.html index="02" label="SELECTED WORK" title="精选项目" %}
+
+    {% if featured_projects.size > 0 %}
+      <div class="entry-list">
+        {% for project in featured_projects %}
+          <article class="entry project">
+            <div class="project-meta">
+              {% if project.year %}<span>{{ project.year }}</span>{% endif %}
+              {% if project.role %}<span class="project-role">{{ project.role }}</span>{% endif %}
+              {% if project.status %}<span>{{ project.status }}</span>{% endif %}
+            </div>
+
+            <div class="project-body">
+              <h3 class="project-name">
+                {% if project.repo and project.repo != "#" %}
+                  <a href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">{{ project.name }}</a>
+                {% else %}
+                  {{ project.name }}
+                {% endif %}
+              </h3>
+
+              <p class="project-desc">{{ project.description }}</p>
+
+              {% if project.metrics and project.metrics.size > 0 %}
+                <div class="project-metrics">
+                  {% for metric in project.metrics %}
+                    <div class="metric">
+                      <span class="metric-value">{{ metric.value }}</span>
+                      <span class="metric-label">{{ metric.label }}</span>
+                    </div>
+                  {% endfor %}
+                </div>
+              {% endif %}
+
+              {% if project.highlights and project.highlights.size > 0 %}
+                <ul class="project-highlights">
+                  {% for highlight in project.highlights limit:2 %}
+                    <li>{{ highlight }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+
+              {% if project.tags and project.tags.size > 0 %}
+                <ul class="tag-list">
+                  {% for tag in project.tags %}
+                    <li class="tag">{{ tag }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+
+              {% if project.repo and project.repo != "#" %}
+                <a class="link-more" href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">查看仓库</a>
+              {% endif %}
+              {% if project.demo and project.demo != "" %}
+                <a class="link-more" href="{{ project.demo }}" target="_blank" rel="noopener noreferrer">在线演示</a>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p class="empty-state">暂无项目</p>
+    {% endif %}
+  </div>
 </section>

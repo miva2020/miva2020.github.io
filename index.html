@@ -6,12 +6,14 @@ description: AI 应用开发工程师 / 电商客服 AI 提效探索者的个人
 
 <!-- ============================================================
      index.html — 博客首页
-     作用：从上到下依次组装各区块：
-       hero → daily-quote → posts-preview → projects-preview。
-     各区块实际内容在 _includes/ 下，便于在其他页面复用。
+     作用：从上到下依次组装六个区块：
+       hero + 数字条 → 正在做 → 精选项目 → 成长轨迹 → 最新文章 → 页脚
+     各区块内容在 _includes/ 下，数据来自 _data/。
+     区块 id 供顶部导航锚点使用（now / work / growth / writing）。
      ============================================================ -->
 
 {% include hero.html %}
-{% include daily-quote.html %}
-{% include posts-preview.html %}
+{% include now.html %}
 {% include projects-preview.html %}
+{% include growth.html %}
+{% include posts-preview.html %}

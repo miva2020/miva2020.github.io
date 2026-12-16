@@ -1,0 +1,37 @@
+<!-- ============================================================
+     _includes/stats.html — Hero 数字条
+     作用：四个数字全部由 Liquid 派生，不手填。
+       文章：site.posts.size
+       项目：_data/projects.yml 中 featured: true 的条数（为空时回退全量）
+       年限：当前年份 - _data/profile.yml 的 since
+       更新：_data/now.yml 的 updated
+     ============================================================ -->
+{% assign start_year = site.data.profile.since | default: 2023 %}
+{% assign current_year = site.time | date: "%Y" | plus: 0 %}
+{% assign years = current_year | minus: start_year %}
+
+{% assign featured_projects = site.data.projects | where: "featured", true %}
+{% if featured_projects.size > 0 %}
+  {% assign project_count = featured_projects.size %}
+{% else %}
+  {% assign project_count = site.data.projects.size %}
+{% endif %}
+
+<div class="stats">
+  <div class="stat">
+    <span class="stat-value">{{ site.posts.size }}</span>
+    <span class="stat-label">篇文章</span>
+  </div>
+  <div class="stat">
+    <span class="stat-value">{{ project_count }}</span>
+    <span class="stat-label">个项目</span>
+  </div>
+  <div class="stat">
+    <span class="stat-value">{{ years }}</span>
+    <span class="stat-label">年工程经验</span>
+  </div>
+  <div class="stat">
+    <span class="stat-value">{{ site.data.now.updated | date: "%Y.%m" }}</span>
+    <span class="stat-label">最近更新</span>
+  </div>
+</div>

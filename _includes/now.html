@@ -1,0 +1,25 @@
+<!-- ============================================================
+     _includes/now.html — 「01 / NOW」正在做
+     数据源：_data/now.yml（updated / focus / items[]）
+     设计：纯文本状态（tag 字段），不上进度条。
+     ============================================================ -->
+<section class="section" id="now">
+  <div class="container">
+    {% include section-head.html index="01" label="NOW" title="正在做" lead=site.data.now.focus %}
+
+    {% if site.data.now.items and site.data.now.items.size > 0 %}
+      <div class="entry-list">
+        {% for item in site.data.now.items %}
+          <article class="entry now-item">
+            <h3 class="now-title">{{ item.title }}</h3>
+            {% if item.tag %}<span class="now-status">{{ item.tag }}</span>{% endif %}
+            {% if item.detail %}<p class="now-detail">{{ item.detail }}</p>{% endif %}
+          </article>
+        {% endfor %}
+      </div>
+      <p class="section-note">更新于 {{ site.data.now.updated | date: "%Y-%m-%d" }}</p>
+    {% else %}
+      <p class="empty-state">暂无内容</p>
+    {% endif %}
+  </div>
+</section>
