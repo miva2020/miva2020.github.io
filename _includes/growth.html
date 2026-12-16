@@ -1,7 +1,7 @@
 <!-- ============================================================
      _includes/growth.html — 「03 / GROWTH」成长轨迹
-     数据源：_data/growth.yml，按数组顺序渲染为时间线。
-     每条：左侧时间段，右侧阶段标题 + 组织 + 说明。
+     数据源：_data/growth.yml，按数组顺序渲染。
+     每行 markup 在 _includes/growth-item.html，与 /growth/ 页面共用。
      ============================================================ -->
 <section class="section" id="growth">
   <div class="container">
@@ -10,14 +10,7 @@
     {% if site.data.growth and site.data.growth.size > 0 %}
       <div class="entry-list">
         {% for stage in site.data.growth %}
-          <article class="entry growth-item">
-            <span class="growth-period">{{ stage.period }}</span>
-            <div>
-              <h3 class="growth-title">{{ stage.title }}</h3>
-              {% if stage.org %}<p class="growth-org">{{ stage.org }}</p>{% endif %}
-              {% if stage.summary %}<p class="growth-summary">{{ stage.summary }}</p>{% endif %}
-            </div>
-          </article>
+          {% include growth-item.html stage=stage %}
         {% endfor %}
       </div>
     {% else %}

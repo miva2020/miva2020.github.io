@@ -2,8 +2,7 @@
      _includes/projects-preview.html — 「02 / SELECTED WORK」精选项目
      数据源：_data/projects.yml
      规则：只渲染 featured: true 的项目并按 order 排序；若无 featured，回退为全部项目。
-     每条：左侧年份/角色/状态，右侧名称 + 摘要 + 关键数字 + 2 条亮点 + 技术栈 + 链接。
-     repo/demo 为 # 或空时不渲染链接。
+     每行 markup 在 _includes/project-item.html，与 /projects/ 页面共用。
      ============================================================ -->
 {% assign featured_projects = site.data.projects | where: "featured", true | sort: "order" %}
 {% if featured_projects.size == 0 %}
@@ -17,59 +16,7 @@
     {% if featured_projects.size > 0 %}
       <div class="entry-list">
         {% for project in featured_projects %}
-          <article class="entry project">
-            <div class="project-meta">
-              {% if project.year %}<span>{{ project.year }}</span>{% endif %}
-              {% if project.role %}<span class="project-role">{{ project.role }}</span>{% endif %}
-              {% if project.status %}<span>{{ project.status }}</span>{% endif %}
-            </div>
-
-            <div class="project-body">
-              <h3 class="project-name">
-                {% if project.repo and project.repo != "#" %}
-                  <a href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">{{ project.name }}</a>
-                {% else %}
-                  {{ project.name }}
-                {% endif %}
-              </h3>
-
-              <p class="project-desc">{{ project.description }}</p>
-
-              {% if project.metrics and project.metrics.size > 0 %}
-                <div class="project-metrics">
-                  {% for metric in project.metrics %}
-                    <div class="metric">
-                      <span class="metric-value">{{ metric.value }}</span>
-                      <span class="metric-label">{{ metric.label }}</span>
-                    </div>
-                  {% endfor %}
-                </div>
-              {% endif %}
-
-              {% if project.highlights and project.highlights.size > 0 %}
-                <ul class="project-highlights">
-                  {% for highlight in project.highlights limit:2 %}
-                    <li>{{ highlight }}</li>
-                  {% endfor %}
-                </ul>
-              {% endif %}
-
-              {% if project.tags and project.tags.size > 0 %}
-                <ul class="tag-list">
-                  {% for tag in project.tags %}
-                    <li class="tag">{{ tag }}</li>
-                  {% endfor %}
-                </ul>
-              {% endif %}
-
-              {% if project.repo and project.repo != "#" %}
-                <a class="link-more" href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">查看仓库</a>
-              {% endif %}
-              {% if project.demo and project.demo != "" %}
-                <a class="link-more" href="{{ project.demo }}" target="_blank" rel="noopener noreferrer">在线演示</a>
-              {% endif %}
-            </div>
-          </article>
+          {% include project-item.html project=project %}
         {% endfor %}
       </div>
     {% else %}

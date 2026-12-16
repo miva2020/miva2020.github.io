@@ -1,8 +1,7 @@
 <!-- ============================================================
      _includes/posts-preview.html — 「04 / WRITING」最新文章
-     用 site.posts 循环 + limit:3 取最近 3 篇；
-     每条：左侧日期，右侧标题 + 一行摘要（前 80 字）。
-     无文章时显示空状态。
+     用 site.posts 循环 + limit:3 取最近 3 篇。
+     每行 markup 在 _includes/post-item.html，与 /writing/ 页面共用。
      ============================================================ -->
 <section class="section" id="writing">
   <div class="container">
@@ -11,17 +10,7 @@
     {% if site.posts.size > 0 %}
       <div class="entry-list">
         {% for post in site.posts limit:3 %}
-          <article class="entry post-item">
-            <time class="post-date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%Y-%m-%d" }}</time>
-            <div>
-              <h3 class="post-title">
-                <a href="{{ post.url | relative_url }}">{{ post.title | default: "（无标题）" }}</a>
-              </h3>
-              <p class="post-excerpt">
-                {{ post.excerpt | default: post.content | strip_html | truncate: 80, "…" }}
-              </p>
-            </div>
-          </article>
+          {% include post-item.html post=post %}
         {% endfor %}
       </div>
     {% else %}

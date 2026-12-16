@@ -1,0 +1,61 @@
+<!-- ============================================================
+     _includes/project-item.html — 单个项目行
+     参数：project（必填，_data/projects.yml 的一项）
+           highlight_limit（可选，亮点条数上限，默认 2；独立页面传 99 显示全部）
+     被 _includes/projects-preview.html 与 /projects/ 页面共用。
+     ============================================================ -->
+{% assign project = include.project %}
+{% assign highlight_limit = include.highlight_limit | default: 2 %}
+<article class="entry project">
+  <div class="project-meta">
+    {% if project.year %}<span>{{ project.year }}</span>{% endif %}
+    {% if project.role %}<span class="project-role">{{ project.role }}</span>{% endif %}
+    {% if project.status %}<span>{{ project.status }}</span>{% endif %}
+  </div>
+
+  <div class="project-body">
+    <h3 class="project-name">
+      {% if project.repo and project.repo != "#" %}
+        <a href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">{{ project.name }}</a>
+      {% else %}
+        {{ project.name }}
+      {% endif %}
+    </h3>
+
+    <p class="project-desc">{{ project.description }}</p>
+
+    {% if project.metrics and project.metrics.size > 0 %}
+      <div class="project-metrics">
+        {% for metric in project.metrics %}
+          <div class="metric">
+            <span class="metric-value">{{ metric.value }}</span>
+            <span class="metric-label">{{ metric.label }}</span>
+          </div>
+        {% endfor %}
+      </div>
+    {% endif %}
+
+    {% if project.highlights and project.highlights.size > 0 %}
+      <ul class="project-highlights">
+        {% for highlight in project.highlights limit:highlight_limit %}
+          <li>{{ highlight }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% if project.tags and project.tags.size > 0 %}
+      <ul class="tag-list">
+        {% for tag in project.tags %}
+          <li class="tag">{{ tag }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% if project.repo and project.repo != "#" %}
+      <a class="link-more" href="{{ project.repo }}" target="_blank" rel="noopener noreferrer">查看仓库</a>
+    {% endif %}
+    {% if project.demo and project.demo != "" %}
+      <a class="link-more" href="{{ project.demo }}" target="_blank" rel="noopener noreferrer">在线演示</a>
+    {% endif %}
+  </div>
+</article>

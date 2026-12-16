@@ -1,0 +1,14 @@
+<!-- ============================================================
+     _includes/growth-item.html — 单条成长轨迹
+     参数：stage（必填，_data/growth.yml 的一项）
+     被 _includes/growth.html 与 /growth/ 页面共用。
+     ============================================================ -->
+{% assign stage = include.stage %}
+<article class="entry growth-item">
+  <span class="growth-period">{{ stage.period }}</span>
+  <div>
+    <h3 class="growth-title">{{ stage.title }}</h3>
+    {% if stage.org %}<p class="growth-org">{{ stage.org }}</p>{% endif %}
+    {% if stage.summary %}<p class="growth-summary">{{ stage.summary }}</p>{% endif %}
+  </div>
+</article>
