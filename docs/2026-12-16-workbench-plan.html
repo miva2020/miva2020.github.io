@@ -1,0 +1,625 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>个人工作台升级方案 · 2026-12-16</title>
+<style>
+  :root{
+    --bg:#FFF8F0; --card:#FFFFFF; --text:#4A332C; --muted:#8D6E63;
+    --accent:#E8623C; --accent-soft:#FFE0B2; --line:rgba(93,64,55,.14);
+    --code-bg:#FBF3EA; --ok:#2E7D5B; --warn:#B26A00; --del:#A33A2E;
+    --shadow:0 2px 10px rgba(93,64,55,.07);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg); color:var(--text); line-height:1.78;
+    font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+    font-size:15.5px; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:56px 24px 96px}
+
+  /* 封面 */
+  .cover{border-bottom:1px solid var(--line);padding-bottom:32px;margin-bottom:36px}
+  .kicker{font-size:.78rem;letter-spacing:.16em;color:var(--accent);font-weight:700;text-transform:uppercase}
+  h1{font-size:2.05rem;line-height:1.35;margin:10px 0 14px;letter-spacing:-.01em}
+  .meta{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);font-size:.9rem}
+  .meta b{color:var(--text);font-weight:600}
+  .status{display:inline-block;background:var(--accent-soft);color:#8A4B12;border-radius:999px;padding:2px 12px;font-size:.78rem;font-weight:700}
+
+  /* 结论卡 */
+  .summary{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);
+    border-radius:10px;padding:24px 26px;box-shadow:var(--shadow);margin-bottom:44px}
+  .summary h2{font-size:1rem;margin-bottom:14px;letter-spacing:.02em}
+  .summary ol{padding-left:1.15em}
+  .summary li{margin:10px 0;padding-left:4px}
+  .summary li::marker{color:var(--accent);font-weight:700}
+
+  /* 目录 */
+  .toc{background:var(--code-bg);border-radius:10px;padding:20px 24px;margin-bottom:48px;columns:2;column-gap:32px}
+  .toc a{display:block;color:var(--text);text-decoration:none;font-size:.9rem;padding:3px 0;border-bottom:1px dashed transparent}
+  .toc a:hover{color:var(--accent);border-bottom-color:var(--accent-soft)}
+  .toc .t{font-size:.75rem;letter-spacing:.14em;color:var(--muted);margin-bottom:8px;font-weight:700}
+
+  section{margin-bottom:60px;scroll-margin-top:24px}
+  h2.sec{font-size:1.42rem;padding-bottom:10px;border-bottom:2px solid var(--accent-soft);margin-bottom:22px}
+  h2.sec span{color:var(--accent);font-size:.9rem;font-weight:700;margin-right:10px;letter-spacing:.06em}
+  h3{font-size:1.08rem;margin:30px 0 10px}
+  h4{font-size:.98rem;margin:20px 0 8px;color:#6A4A3E}
+  p{margin:10px 0}
+  ul,ol{padding-left:1.35em;margin:10px 0}
+  li{margin:5px 0}
+  strong{font-weight:700;color:#3B2621}
+  code{background:var(--code-bg);border:1px solid var(--line);border-radius:4px;padding:1px 6px;font-size:.86em;
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:#8A4B12}
+  pre{background:#2F2420;color:#F5EAE2;border-radius:10px;padding:18px 20px;overflow-x:auto;margin:14px 0;font-size:.84rem;line-height:1.65}
+  pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit}
+  .cmt{color:#9C877C}
+
+  table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.9rem;background:var(--card);
+    border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{background:var(--code-bg);font-weight:700;font-size:.84rem;letter-spacing:.02em;white-space:nowrap}
+  tr:last-child td{border-bottom:none}
+  td code{white-space:nowrap}
+
+  .pill{display:inline-block;font-size:.72rem;font-weight:700;border-radius:999px;padding:2px 9px;white-space:nowrap}
+  .k{background:#E5F3EC;color:var(--ok)}
+  .r{background:#FDECEA;color:var(--del)}
+  .m{background:#FFF1D9;color:var(--warn)}
+  .b{background:#E8F0FC;color:#2A5C9C}
+
+  .callout{border-radius:10px;padding:16px 20px;margin:16px 0;font-size:.92rem;border:1px solid var(--line)}
+  .callout.warn{background:#FFF7E8;border-left:4px solid #E0A03A}
+  .callout.info{background:#F1F6FC;border-left:4px solid #5B8FD6}
+  .callout.stop{background:#FDF0EE;border-left:4px solid var(--del)}
+  .callout b{display:block;margin-bottom:4px;font-size:.85rem;letter-spacing:.04em}
+
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+  .pagecard{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;box-shadow:var(--shadow)}
+  .pagecard h4{margin:0 0 2px;font-size:1rem;color:var(--text)}
+  .pagecard .url{font-family:ui-monospace,monospace;font-size:.76rem;color:var(--muted);margin-bottom:8px}
+  .pagecard ul{font-size:.86rem;margin:6px 0 0;padding-left:1.2em}
+  .pagecard li{margin:3px 0}
+
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:18px 0}
+  .flow .box{flex:1 1 150px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:.84rem}
+  .flow .box b{display:block;font-size:.72rem;color:var(--accent);letter-spacing:.1em;margin-bottom:3px}
+  .flow .arrow{align-self:center;color:var(--muted);font-size:.9rem}
+
+  .prio{display:grid;grid-template-columns:88px 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:14px 0;background:var(--card)}
+  .prio .tag{background:var(--code-bg);display:flex;align-items:center;justify-content:center;
+    font-weight:800;font-size:1.02rem;color:var(--accent);border-right:1px solid var(--line)}
+  .prio .body{padding:14px 18px}
+  .prio .body h4{margin:0 0 4px;color:var(--text);font-size:1rem}
+  .prio .body p{margin:4px 0;font-size:.88rem}
+  .prio .body .acc{font-size:.84rem;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px;margin-top:8px}
+  .prio .body .acc b{color:var(--ok)}
+
+  footer.doc{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:.84rem}
+
+  @media (max-width:720px){
+    .wrap{padding:36px 18px 72px}
+    h1{font-size:1.6rem}
+    .toc{columns:1}
+    .grid2{grid-template-columns:1fr}
+    table{font-size:.84rem}
+    th,td{padding:8px 9px}
+    .prio{grid-template-columns:60px 1fr}
+  }
+  @media print{
+    body{background:#fff}
+    .toc{display:none}
+    section{page-break-inside:auto}
+    h2.sec{page-break-after:avoid}
+    table{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="cover">
+    <p class="kicker">产品方案 · 个人工作台</p>
+    <h1>从个人博客到个人工作台：现状盘点与信息架构方案</h1>
+    <div class="meta">
+      <span>站点：<b>miva2020.github.io</b></span>
+      <span>日期：<b>2026-12-16</b></span>
+      <span>阶段：<b>方案评审（未改代码）</b></span>
+      <span class="status">待确认</span>
+    </div>
+  </header>
+
+  <div class="summary">
+    <h2>先看结论</h2>
+    <ol>
+      <li><strong>不改技术栈，改“数据源”和“叙事顺序”。</strong> Jekyll 3.9 + Pages 原生构建、双主题、六段式首页这套底子够用；真正缺的是一个统一的数据层——目前信息散在 <code>_config.yml</code>、<code>_data/projects.yml</code>、<code>_posts</code> 和写死在模板里的文案中，加一条成长记录要改 3 个地方，所以“数据统一”是一切的前提。</li>
+      <li><strong>首页从“博客欢迎页”改成“30 秒可读的实力证明页”。</strong> 保留 Hero、项目、文章，弱化装饰性的每日短句，新增「正在做」与「成长轨迹」两块；顺序按“我是谁 → 我在做什么 → 我做成了什么 → 我怎么变强的 → 我最近写了什么”重排。</li>
+      <li><strong>新增 4 个页面、1 个文章布局，删掉 2 处占位内容。</strong> 新增 /projects/、/growth/、/about/、文章列表页；补上文章详情布局（现在文章页没有正文容器和排版）；删掉页脚的假友情链接和项目里全是 <code>#</code> 的链接——<em>空壳比没有更伤可信度</em>。</li>
+      <li><strong>分三期，先做 P0。</strong> P0 只做“数据文件 + 首页可信”，不新增页面；P1 才铺开三个新页面；P2 做项目详情和可视化。<strong>不做</strong>搜索、评论、后台、访问统计、私有待办——GitHub Pages 没有鉴权，所谓“私密工作台”在这个仓库里是伪需求。</li>
+    </ol>
+  </div>
+
+  <nav class="toc" aria-label="目录">
+    <p class="t">目录</p>
+    <a href="#s1">01 现状盘点</a>
+    <a href="#s2">02 定位与取舍</a>
+    <a href="#s3">03 信息架构</a>
+    <a href="#s4">04 数据模型</a>
+    <a href="#s5">05 成长可见 · 实力展示</a>
+    <a href="#s6">06 迭代计划与优先级</a>
+    <a href="#s7">07 风险与待确认</a>
+  </nav>
+
+  <!-- ================= 01 ================= -->
+  <section id="s1">
+    <h2 class="sec"><span>01</span>现状盘点</h2>
+
+    <p>一句话：<strong>骨架干净、组件化到位，但只有一个空首页；内容几乎为零，且没有“成长”这一层数据结构。</strong> 技术上没有硬伤，问题在信息密度和内容资产。</p>
+
+    <h3>1.1 站点结构</h3>
+    <table>
+      <thead><tr><th>层</th><th>文件</th><th>实际作用</th><th>状态</th></tr></thead>
+      <tbody>
+        <tr><td>配置</td><td><code>_config.yml</code></td><td>站点元信息、作者信息、主题默认值、permalink、Sass、插件（feed / seo-tag）</td><td><span class="pill m">有冗余</span></td></tr>
+        <tr><td>首页</td><td><code>index.html</code></td><td>仅组装 4 个 include：hero → daily-quote → posts-preview → projects-preview</td><td><span class="pill m">需重排</span></td></tr>
+        <tr><td>布局</td><td><code>_layouts/default.html</code></td><td>唯一布局：head（字体、style.css、防 FOUC 主题脚本、seo）+ header + main + footer + 2 个 JS</td><td><span class="pill r">缺文章布局</span></td></tr>
+        <tr><td>片段</td><td><code>_includes/</code> 6 个</td><td>header、footer、hero、daily-quote、posts-preview、projects-preview</td><td><span class="pill k">可复用</span></td></tr>
+        <tr><td>数据</td><td><code>_data/projects.yml</code></td><td>2 个项目：name / description / tags / repo</td><td><span class="pill r">字段太薄</span></td></tr>
+        <tr><td>内容</td><td><code>_posts/</code></td><td>1 篇欢迎文（2026-08-25）</td><td><span class="pill r">内容空白</span></td></tr>
+        <tr><td>样式</td><td><code>_sass/</code> + <code>assets/css/style.scss</code></td><td>style.scss 是唯一入口，依次 @import：两套主题变量 → main → cards → daily-quote</td><td><span class="pill k">结构清晰</span></td></tr>
+        <tr><td>脚本</td><td><code>assets/js/theme-switcher.js</code>、<code>daily-quote.js</code></td><td>主题切换（localStorage: blog-theme）、每日短句与中文日期</td><td><span class="pill k">无依赖</span></td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.2 页面清单</h3>
+    <table>
+      <thead><tr><th>页面</th><th>数量</th><th>说明</th></tr></thead>
+      <tbody>
+        <tr><td>首页</td><td>1</td><td>四段式：个人简介 → 每日短句 → 最新文章（3 篇）→ 项目作品（2 个）</td></tr>
+        <tr><td>文章详情</td><td>由 posts 生成</td><td>复用 default 布局，<strong>没有正文容器、没有代码块/引用/表格样式、没有上下篇与标签</strong></td></tr>
+        <tr><td>独立页面</td><td>0</td><td>没有关于、项目、归档、分类、404</td></tr>
+        <tr><td>导航菜单</td><td>0</td><td>header 只有站名 + 主题切换按钮，访客除首页无处可去</td></tr>
+        <tr><td>RSS</td><td>1</td><td><code>jekyll-feed</code> 会生成 feed.xml，但站内没有任何入口</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.3 内容资产与主题</h3>
+    <table>
+      <thead><tr><th>资产</th><th>现状</th><th>判断</th></tr></thead>
+      <tbody>
+        <tr><td>文章</td><td>1 篇《你好，欢迎来到我的技术笔记》，分类「随笔」</td><td>内容不足以支撑“实力展示”，是最需要补的一环</td></tr>
+        <tr><td>项目</td><td>2 个：客服 AI 提效助手、个人知识库。<strong>repo 均为 <code>#</code></strong>，无指标、无角色、无截图</td><td><span class="pill r">空壳</span> 必须先填真实链接和结果数据</td></tr>
+        <tr><td>个人信息</td><td>姓名 Maris、bio、GitHub 真实；微信 / 邮箱为 <code>#</code></td><td>缺头像、所在地、经历，hero 目前用姓名首字做圆形占位</td></tr>
+        <tr><td>双主题</td><td>warm / ocean 各定义 12 个 CSS 变量，data-theme + localStorage + 防 FOUC 内联脚本，实现完整、互不污染</td><td><span class="pill k">保留</span> 新增组件必须只用变量</td></tr>
+        <tr><td>视觉组件</td><td>卡片（12px 圆角 + hover 上移）、区块标题带短下划线、sticky 毛玻璃导航</td><td><span class="pill k">保留</span> 可支撑工作台的信息密度</td></tr>
+        <tr><td>未使用资产</td><td><code>assets/css/main.css</code>、<code>assets/sass/</code>、<code>jquery*.js / browser.min.js / breakpoints.min.js / util.js / main.js</code>、<code>fontawesome-all.min.css</code>、<code>webfonts/</code>、<code>assets/css/images/overlay*</code>、<code>images/pic01-06.jpg + header.jpg</code></td><td><span class="pill m">清理</span> 均为模板遗留，页面未引用</td></tr>
+      </tbody>
+    </table>
+
+    <h3>1.4 实现层面的问题（按影响排序）</h3>
+    <table>
+      <thead><tr><th>#</th><th>问题</th><th>影响</th><th>建议</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>文章页没有正文容器与排版样式：<code>{{ content }}</code> 直接进 <code>&lt;main&gt;</code></td><td>正文左右贴边、长文难读，代码块无样式——这是访客停留最久的页面</td><td>新增 post 布局，包一层容器 + 正文排版</td></tr>
+        <tr><td>2</td><td>数据源分裂：作者信息在 <code>_config.yml</code>，项目在 yml，文案写死在 include 里</td><td>改一句话要动模板；新增成长记录无处可放</td><td>统一到 <code>_data/</code>，模板只负责渲染</td></tr>
+        <tr><td>3</td><td><code>head</code> 里手写 <code>&lt;title&gt;</code>，同时引入 <code>{% seo %}</code>（它也会输出 title）</td><td>重复 title 标签，搜索结果标题可能取错</td><td>去掉手写 title，交给 seo-tag，或反之，二选一</td></tr>
+        <tr><td>4</td><td><code>paginate: 5</code> 但未启用 jekyll-paginate，首页也没有分页循环</td><td>死配置，误导后续维护者</td><td>删除；文章列表用独立页 + 归档，不用分页器</td></tr>
+        <tr><td>5</td><td>依赖占位内容：友情链接 3 个 <code>#</code>、项目 repo <code>#</code>、微信/邮箱 <code>#</code></td><td>访客点到死链，直接损害可信度</td><td>上线前全部替换或删除</td></tr>
+        <tr><td>6</td><td>缺 favicon、og:image、sitemap；<code>jekyll-sitemap</code> 未启用（属 Pages 白名单，可用）</td><td>分享卡片空白、搜索引擎收录弱</td><td>P2 补，成本低</td></tr>
+        <tr><td>7</td><td>每日短句占首屏之后 56px 留白 + 2rem 手写体，信息量接近 0</td><td>挤掉真正重要的“项目/成长”入口</td><td>降级为页脚上方一行小字，保留彩蛋属性</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout warn">
+      <b>盘点结论</b>
+      这套站点的“工程完成度”高于“内容完成度”。所以本次升级的重心不是重写前端，而是<strong>定义数据、补齐内容、重排首页叙事</strong>；任何大改版式的重写都会把时间花在已经做好的部分。
+    </div>
+  </section>
+
+  <!-- ================= 02 ================= -->
+  <section id="s2">
+    <h2 class="sec"><span>02</span>定位与取舍</h2>
+
+    <h3>2.1 一句话定位</h3>
+    <p style="font-size:1.06rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 22px">
+      一个<strong>用数据说话的个人主页</strong>：对外让合作方 / 面试官在 30 秒内知道“我是谁、做成过什么、凭什么”；对内让每一篇文章、每一个项目、每一条成长记录只维护一次，就能同时出现在首页、列表和统计里。
+    </p>
+
+    <h3>2.2 三条设计原则</h3>
+    <ol>
+      <li><strong>证据优先。</strong> 每一个“能力”“成绩”的旁边都必须有一条可点击的证据（文章 / 项目 / 复盘）。没有证据的形容词一律不写。</li>
+      <li><strong>单一数据源。</strong> 同一条信息只在一个文件里出现一次；首页的数字由数据自动算出，<em>不允许手填“已输出 37 篇文章”这种会过期的文案</em>。</li>
+      <li><strong>30 秒可读。</strong> 首屏不需要滚动就能回答“这个人做什么的”；一屏之内能看到至少一个量化结果。</li>
+    </ol>
+
+    <h3>2.3 明确不做（取舍的另一半）</h3>
+    <div class="callout stop">
+      <b>本期不做，且建议长期不做</b>
+      <ul style="margin-bottom:0">
+        <li><strong>私密工作台 / 待办 / 记账 / 打卡后台。</strong> 仓库是公开的 GitHub Pages，没有登录与鉴权；把这些放上来等于公开，做私有版需要后端，收益远低于成本。“工作台”在这里应理解为<strong>成长仪表盘 + 统一数据</strong>，而不是私人工具。</li>
+        <li><strong>站内搜索、评论系统、访问统计面板。</strong> 流量级别撑不起维护成本；评论还会带来审核负担。</li>
+        <li><strong>第三套主题、更炫的动效。</strong> 双主题已经够用，新增视觉预算应投在信息结构上。</li>
+        <li><strong>CMS / 后台编辑。</strong> 用 VS Code + Git 编辑 yml 已经是最短路径。</li>
+        <li><strong>重写前端框架。</strong> 现有 Sass 变量体系 + 组件卡片可以直接承载新模块。</li>
+      </ul>
+    </div>
+
+    <h3>2.4 现有模块的去留</h3>
+    <table>
+      <thead><tr><th>模块</th><th>处置</th><th>理由</th></tr></thead>
+      <tbody>
+        <tr><td>双主题（warm / ocean）</td><td><span class="pill k">保留</span></td><td>实现完整、用户喜欢、迁移成本为零；新增组件继续只用变量</td></tr>
+        <tr><td>header / footer / hero / posts-preview / projects-preview</td><td><span class="pill k">保留并改造</span></td><td>组件化结构正确，只改内容与字段</td></tr>
+        <tr><td>卡片网格样式</td><td><span class="pill k">保留</span></td><td>grid-1/2/3 已支持响应式，新页面直接复用</td></tr>
+        <tr><td>daily-quote 独立区块</td><td><span class="pill m">降级</span></td><td>从首页第二屏降为页脚上方一行小字，保留手写体彩蛋</td></tr>
+        <tr><td>footer 友情链接（3 个 #）</td><td><span class="pill r">删除</span></td><td>占位内容；有真实友链再加回</td></tr>
+        <tr><td>images/pic01-06、模板遗留 css/js、fontawesome</td><td><span class="pill r">清理</span></td><td>未被引用，影响仓库可读性；P0 顺带删</td></tr>
+        <tr><td>首页四段式结构</td><td><span class="pill m">重排为六段</span></td><td>现有顺序把“短句”放在“项目”之前，与“展现实力”目标相反</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- ================= 03 ================= -->
+  <section id="s3">
+    <h2 class="sec"><span>03</span>信息架构</h2>
+
+    <h3>3.1 站点地图</h3>
+    <pre><code>/
+├── /                      首页：身份 + 正在做 + 精选项目 + 成长轨迹 + 最新文章
+├── /projects/             项目库：全部项目，按类型分组（工作 / 独立 / 开源）
+│   └── /projects/:slug/   项目详情（P2）：背景 → 约束 → 我的动作 → 结果 → 复盘
+├── /growth/               成长记录：数据看板 + 时间线 + 技能证据矩阵
+├── /writing/              文章列表：按主题分组 + 标签筛选（P2）
+│   └── /:year/:month/:day/:title/   文章详情（permalink 保持不变）
+├── /about/                关于我：定位、经历、技能、联系方式、站点说明
+└── /404.html              404（P2）</code></pre>
+    <p style="font-size:.86rem;color:var(--muted)">链接策略：文章永久链接保持 <code>/:year/:month/:day/:title/</code> 不变，避免已有链接失效；新页面统一二级目录。</p>
+
+    <h3>3.2 首页分区（自上而下）</h3>
+    <table>
+      <thead><tr><th>序</th><th>分区</th><th>放什么</th><th>数据来源</th><th>要解决的问题</th></tr></thead>
+      <tbody>
+        <tr><td>1</td><td>Hero + 关键数字</td><td>头像、姓名、一句话定位（做什么 + 给谁 + 什么结果）、3 个 CTA（看项目 / 看成长 / 联系我）；下方 4 个数字：文章数、项目数、增长率最高的指标、最近更新时间</td><td><code>profile.yml</code> + 派生统计</td><td>“这人是谁”，3 秒建立身份</td></tr>
+        <tr><td>2</td><td>正在做（Now）</td><td>2–3 条，每条一句话 + 状态（进行中 / 已完成）+ 时间</td><td><code>now.yml</code></td><td>证明站点是活的，不是三年前的简历</td></tr>
+        <tr><td>3</td><td>精选项目</td><td>3 张卡：项目名 → 一句话结果 → 我的角色/周期 → 1–2 个量化指标 → 技术栈 → 仓库/演示/复盘链接</td><td><code>projects.yml</code>（<code>featured: true</code>）</td><td>“做成过什么”，实力主证据</td></tr>
+        <tr><td>4</td><td>成长轨迹</td><td>最近 3 条里程碑（时间 + 类型 + 一句话 + 证据链接）＋「查看全部成长记录 →」</td><td><code>growth.yml</code></td><td>“在变强”，过程可信</td></tr>
+        <tr><td>5</td><td>最新文章</td><td>3 篇卡片（标题 / 日期 / 标签 / 80 字摘要）＋ 全部文章入口</td><td><code>_posts</code></td><td>“会表达”，思考深度</td></tr>
+        <tr><td>6</td><td>页脚</td><td>一行每日短句（弱化）＋ 联系方式（GitHub / 邮箱）＋ RSS ＋ 主题切换说明</td><td><code>daily-quote.js</code> + <code>profile.yml</code></td><td>收尾与转化</td></tr>
+      </tbody>
+    </table>
+    <div class="callout info">
+      <b>为什么这样排</b>
+      访客的耐心只有一屏半：第 1、3 屏决定去留。原设计把无信息的“每日短句”放在第 2 屏，把唯一的实力证据（项目）压到第 4 屏；重排后，量化结果在第 1 屏，「正在做」和「精选项目」在前 3 屏内。
+    </div>
+
+    <h3>3.3 页面职责与内容清单</h3>
+
+    <div class="grid2">
+      <div class="pagecard">
+        <h4>首页 <span class="pill m">改造</span></h4>
+        <p class="url">/</p>
+        <ul>
+          <li>一句话定位 + 4 个派生数字</li>
+          <li>正在做 2–3 条</li>
+          <li>精选项目 3 个</li>
+          <li>成长里程碑 3 条</li>
+          <li>最新文章 3 篇</li>
+          <li>联系方式 + RSS</li>
+        </ul>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:8px">准则：整页不超过 6 屏，任何分区都可一键跳到对应详情页。</p>
+      </div>
+
+      <div class="pagecard">
+        <h4>项目库 <span class="pill b">新增</span></h4>
+        <p class="url">/projects/</p>
+        <ul>
+          <li>顶部一句说明：这些项目解决什么问题</li>
+          <li>按 type 分组：工作项目 / 独立作品 / 开源贡献</li>
+          <li>每卡：结果句 + 角色 + 指标 + 栈 + 链接</li>
+          <li>无详情页时，卡片内含 3 条 highlight</li>
+        </ul>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:8px">准则：没有可点击链接的项目不上线。</p>
+      </div>
+
+      <div class="pagecard">
+        <h4>成长记录 <span class="pill b">新增</span></h4>
+        <p class="url">/growth/</p>
+        <ul>
+          <li>顶部数据条：今年里程碑数 / 输出篇数 / 涉及主题数</li>
+          <li>按季度分组的时间线（类型：里程碑 / 学习 / 输出 / 复盘）</li>
+          <li>技能 × 证据矩阵表</li>
+          <li>月度复盘入口（series = 复盘）</li>
+        </ul>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:8px">准则：每条记录至少 1 条证据链接，否则不进时间线。</p>
+      </div>
+
+      <div class="pagecard">
+        <h4>文章列表 <span class="pill b">新增</span></h4>
+        <p class="url">/writing/</p>
+        <ul>
+          <li>按主题分组：AI 应用 / 客服提效 / 工程实践 / 随笔</li>
+          <li>P2 增加标签筛选（纯 CSS/原生 JS，不引库）</li>
+          <li>年份归档</li>
+          <li>搜索不做</li>
+        </ul>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:8px">准则：列表只展示标题、日期、标签、摘要，不做无限滚动。</p>
+      </div>
+
+      <div class="pagecard">
+        <h4>关于我 <span class="pill b">新增</span></h4>
+        <p class="url">/about/</p>
+        <ul>
+          <li>3 段式自我介绍（做什么 / 擅长什么 / 想合作什么）</li>
+          <li>经历时间线（公司 / 职位 / 时间段 / 一句话成果）</li>
+          <li>技能清单（与成长页共用数据）</li>
+          <li>联系方式、站点技术说明（Jekyll + 双主题）</li>
+        </ul>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:8px">准则：不写“热爱技术、善于沟通”这类无证据的形容词。</p>
+      </div>
+
+      <div class="pagecard">
+        <h4>文章详情 <span class="pill m">改造</span></h4>
+        <p class="url">/:year/:month/:day/:title/</p>
+        <ul>
+          <li>新增 post 布局：正文容器 + 排版（标题层级、列表、引用、代码、表格、图片说明）</li>
+          <li>顶部：标题 / 日期 / 阅读时长 / 标签</li>
+          <li>底部：上一篇 / 下一篇 / 相关成长记录</li>
+          <li>长文目录（P2）</li>
+        </ul>
+        <p style="font-size:.82rem;color:var(--muted);margin-top:8px">准则：单行阅读宽度 65–75 字符，移动端不横向滚动。</p>
+      </div>
+    </div>
+
+    <h3>3.4 导航结构</h3>
+    <p>顶部导航：<code>站名（回首页）</code> ｜ 首页 · 项目 · 成长 · 文章 · 关于 ｜ <code>主题切换</code>。五项以内，移动端收为一行横滑或折叠菜单；当前页用主色下划线标记。<strong>导航项也做成配置</strong>，避免以后每加一页改一次模板。</p>
+  </section>
+
+  <!-- ================= 04 ================= -->
+  <section id="s4">
+    <h2 class="sec"><span>04</span>数据模型</h2>
+
+    <h3>4.1 唯一数据源原则</h3>
+    <div class="flow">
+      <div class="box"><b>录入</b>_data/*.yml<br>_posts/*.md</div>
+      <div class="arrow">→</div>
+      <div class="box"><b>渲染</b>模板只读数据<br>不写死文案</div>
+      <div class="arrow">→</div>
+      <div class="box"><b>派生</b>Liquid 计算数量<br>分组、排序、取最新</div>
+      <div class="arrow">→</div>
+      <div class="box"><b>输出</b>首页 / 列表 / 看板<br>同一数据多处复用</div>
+    </div>
+    <p>判定标准很简单：<strong>新增一条成长记录、一个项目、一篇文章，只允许改一个文件。</strong> 若需改两个以上，说明数据层设计有问题。</p>
+
+    <h3>4.2 字段设计</h3>
+
+    <h4>① <code>_data/profile.yml</code> — 身份与技能（替代散落在 _config 与模板里的文案）</h4>
+    <pre><code>name: Maris
+tagline: 让电商客服的重复劳动交给 AI          <span class="cmt"># 一句话定位：做什么 + 给谁</span>
+bio: AI 应用开发工程师，专注客服场景的 LLM 落地
+location: 杭州 · 可远程
+avatar: /images/avatar.jpg                    <span class="cmt"># 缺省时仍回落姓名首字</span>
+contact:
+  github: https://github.com/miva2020
+  email: you@example.com                      <span class="cmt"># 上线前必须填真值</span>
+  wechat_qr: ""                               <span class="cmt"># 留空则不展示</span>
+highlights:                                   <span class="cmt"># 首页 4 个数字；value 可写静态值，能派生的一律不写</span>
+  - { label: 年工程经验, value: "5" }
+skills:
+  - { name: LLM 应用开发, level: 4, since: 2023, evidence: /2026/09/12/xxx/ }
+  - { name: 客服业务建模, level: 3, since: 2022, evidence: /projects/cs-assistant/ }
+  - { name: 前端工程化, level: 2, since: 2021, evidence: "" }</code></pre>
+    <p style="font-size:.86rem;color:var(--muted)"><code>level</code> 用 1–4 表示“了解 / 能上手 / 独立负责 / 能带人”，不对外显示成进度条或雷达图分数——自评分数没有说服力，证据链接才有。</p>
+
+    <h4>② <code>_data/projects.yml</code> — 项目（现有字段基础上扩展）</h4>
+    <pre><code>- slug: cs-assistant
+  name: 客服 AI 提效助手
+  summary: 用 LLM 做对话摘要与情绪预警，客服人均处理量提升 32%   <span class="cmt"># 写结果，不写技术</span>
+  role: 独立负责（需求 → 上线 → 迭代）
+  period: 2025.03 – 2026.06
+  status: 已上线
+  type: work                                  <span class="cmt"># work | side | oss</span>
+  stack: [Python, FastAPI, LLM, Vue]
+  metrics:
+    - { label: 日均会话, value: 10w+ }
+    - { label: 人均处理量, value: "+32%" }
+  highlights:                                 <span class="cmt"># 无详情页时在卡片内展开 3 条</span>
+    - 设计分层摘要策略，长对话压缩率 87% 仍保留关键诉求
+    - 情绪预警把投诉前置发现率提升到 61%
+  links:
+    repo: https://github.com/miva2020/xxx      <span class="cmt"># 无仓库则留空，不填 "#"</span>
+    demo: ""
+    writeup: /2026/10/08/cs-assistant-retro/
+  cover: /images/projects/cs-assistant.jpg
+  featured: true
+  order: 1</code></pre>
+
+    <h4>③ <code>_data/growth.yml</code> — 成长记录（本期从零新增的核心数据）</h4>
+    <pre><code>- date: 2026-11-20
+  type: milestone                            <span class="cmt"># milestone | learning | output | review</span>
+  title: 客服摘要服务日均处理破 10w 会话
+  summary: 完成分片与降级改造，P99 延迟从 2.4s 降到 0.8s
+  tags: [LLM, 性能]
+  evidence:                                  <span class="cmt"># 至少一条，否则不进时间线</span>
+    - { label: 复盘文章, url: /2026/11/25/summary-perf/ }
+    - { label: 项目详情, url: /projects/cs-assistant/ }
+  metrics:
+    - { label: P99 延迟, value: "2.4s → 0.8s" }
+  home: true                                 <span class="cmt"># 是否上首页</span></code></pre>
+
+    <h4>④ 文章 front matter 扩展（保持向后兼容，旧文章不填也能渲染）</h4>
+    <pre><code>---
+title: ...
+date: 2026-11-25
+categories: [工程实践]
+tags: [LLM, 性能优化]          <span class="cmt"># 新增：列表筛选与相关推荐</span>
+summary: 一句话说清这篇解决什么问题   <span class="cmt"># 新增：替代自动截断的摘要</span>
+series: ""                     <span class="cmt"># 新增：如"月度复盘"，用于聚合</span>
+cover: ""
+growth: true                   <span class="cmt"># 可选：本篇同时作为一条成长输出</span>
+---</code></pre>
+
+    <h4>⑤ <code>_data/navigation.yml</code> 与 <code>_data/now.yml</code></h4>
+    <pre><code><span class="cmt"># navigation.yml</span>
+- { title: 首页, url: / }
+- { title: 项目, url: /projects/ }
+- { title: 成长, url: /growth/ }
+- { title: 文章, url: /writing/ }
+- { title: 关于, url: /about/ }
+
+<span class="cmt"># now.yml — 每季度更新一次即可</span>
+updated: 2026-12
+items:
+  - { text: 客服摘要服务 V2 灰度中，目标把误报率压到 5% 以下, status: doing }
+  - { text: 整理客服场景的 Prompt 评测集, status: doing }
+  - { text: 完成《LLM 客服落地》系列 4/6 篇, status: doing }</code></pre>
+
+    <h3>4.3 派生统计规则（禁止手填）</h3>
+    <table>
+      <thead><tr><th>首页/看板指标</th><th>算法</th></tr></thead>
+      <tbody>
+        <tr><td>文章总数</td><td><code>site.posts | size</code></td></tr>
+        <tr><td>项目数</td><td><code>site.data.projects | size</code>（不含草稿）</td></tr>
+        <tr><td>今年里程碑数</td><td><code>growth | where: "type","milestone"</code> 再按年份过滤</td></tr>
+        <tr><td>最近更新时间</td><td>取 posts 最新日期与 <code>now.updated</code> 的较大者</td></tr>
+        <tr><td>涉及主题数</td><td>所有文章 tags 去重后的数量</td></tr>
+        <tr><td>季度分组</td><td><code>growth | group_by_exp: "d","d.date | date: '%Y-Q'"</code></td></tr>
+      </tbody>
+    </table>
+    <div class="callout warn">
+      <b>注意</b>
+      Jekyll 3.9 的 Liquid 支持 <code>group_by_exp</code> 与 <code>where_exp</code>，但<strong>不支持自定义插件</strong>（Pages 白名单限制）。所有统计必须在模板层用 Liquid 完成；复杂到 Liquid 做不动时，把它降级为静态文案，而不是引第三方图表库。
+    </div>
+  </section>
+
+  <!-- ================= 05 ================= -->
+  <section id="s5">
+    <h2 class="sec"><span>05</span>成长可见 · 实力展示</h2>
+
+    <h3>5.1 “成长可见” = 三层递进</h3>
+    <table>
+      <thead><tr><th>层</th><th>位置</th><th>呈现</th><th>回答的问题</th></tr></thead>
+      <tbody>
+        <tr><td>数字层</td><td>首页 Hero 下方</td><td>4 个自动计算的数字，标注“截至本月”</td><td>规模感：持续输出了多久</td></tr>
+        <tr><td>时间线层</td><td>首页 3 条 + <code>/growth/</code> 全量</td><td>按季度分组，每条：日期 · 类型标签 · 一句话 · 证据链接</td><td>趋势感：在往哪个方向变强</td></tr>
+        <tr><td>复盘层</td><td>文章 <code>series: 月度复盘</code></td><td>固定模板：做成了什么 / 踩了什么坑 / 下季度目标</td><td>反思深度：会不会提炼</td></tr>
+      </tbody>
+    </table>
+    <p><strong>为什么不做热力图 / 雷达图：</strong> 需要引图表库或写大量 JS，且“贡献格”在无真实每日数据时只能是假的。用时间线 + 证据链接同样能表达连续性，且内容是真的。</p>
+
+    <h3>5.2 “实力展示” = 三层证据</h3>
+    <table>
+      <thead><tr><th>层</th><th>位置</th><th>关键要求</th></tr></thead>
+      <tbody>
+        <tr><td>结果卡</td><td>项目卡（首页 / 项目库）</td><td><code>summary</code> 写业务结果不写技术栈；至少 1 个量化指标；角色与周期必须写</td></tr>
+        <tr><td>过程详情</td><td><code>/projects/:slug/</code>（P2）</td><td>固定五段：背景 → 约束 → 我的动作 → 结果 → 复盘。突出<strong>决策</strong>而非功能罗列</td></tr>
+        <tr><td>能力矩阵</td><td><code>/growth/</code> 底部 + <code>/about/</code></td><td>技能 × 等级 × 证据链接，一行一条，不用图形</td></tr>
+      </tbody>
+    </table>
+
+    <h3>5.3 验收标准（可直接照着验）</h3>
+    <ul>
+      <li><strong>30 秒测试：</strong> 给一个没看过站点的人看首屏，他能说出“这个人是做客服 AI 的、做成过一个日均 10w 会话的系统”。</li>
+      <li><strong>死链为零：</strong> 全站搜不到 <code>href="#"</code>（除锚点跳转）。</li>
+      <li><strong>数据只填一次：</strong> 新增一条成长记录后，首页时间线、成长页时间线、看板数字同时变化，且只改动了 <code>growth.yml</code>。</li>
+      <li><strong>每个能力有证据：</strong> <code>skills</code> 里 level ≥ 3 的技能，<code>evidence</code> 必须非空。</li>
+      <li><strong>双主题不破：</strong> 切到 ocean 后，新增模块无白底白字、无未定义变量导致的默认色。</li>
+      <li><strong>移动端不横滚：</strong> 375px 宽度下首页、文章页、成长页均无横向滚动条。</li>
+    </ul>
+  </section>
+
+  <!-- ================= 06 ================= -->
+  <section id="s6">
+    <h2 class="sec"><span>06</span>迭代计划与优先级</h2>
+
+    <p>排序逻辑：<strong>先让首页可信（否则做多少页面都没人信）→ 再补三个内容页 → 最后做深度与体验。</strong> 每期都能独立上线，不做“大爆炸式”改版。</p>
+
+    <div class="prio">
+      <div class="tag">P0</div>
+      <div class="body">
+        <h4>数据统一 + 首页可信</h4>
+        <p>新建 <code>profile.yml</code>、<code>now.yml</code>、<code>navigation.yml</code>；扩写 <code>projects.yml</code>（补 slug / role / metrics / highlights / featured，清掉 <code>#</code> 链接）；改造 hero（一句话定位 + 派生数字 + 3 个 CTA）；首页重排为六段；header 加导航；新增 post 布局并给正文加容器与排版；daily-quote 降级；删除友情链接占位与模板遗留资产；修掉重复 title、删除死配置 <code>paginate</code>。</p>
+        <p class="acc"><b>验收：</b>首页六段齐全且顺序正确 · 全站 0 个 <code>#</code> 链接 · 文章页有容器/代码块样式 · 导航 5 项可互跳 · 双主题正常 · 数字来自 Liquid 派生</p>
+      </div>
+    </div>
+
+    <div class="prio">
+      <div class="tag">P1</div>
+      <div class="body">
+        <h4>三个新页面 + 成长数据</h4>
+        <p>新建 <code>growth.yml</code>；新增 <code>/projects/</code>（按 type 分组）、<code>/growth/</code>（数据条 + 季度时间线 + 技能证据矩阵）、<code>/writing/</code>（按主题分组 + 年份归档）、<code>/about/</code>；三页共用卡片与网格样式，不新增视觉语言。</p>
+        <p class="acc"><b>验收：</b>新增一条成长记录只改 1 个文件 · level≥3 技能均有证据链接 · 项目库无空链接项目 · 四个页面在移动端单列可读 · 导航高亮当前页</p>
+      </div>
+    </div>
+
+    <div class="prio">
+      <div class="tag">P2</div>
+      <div class="body">
+        <h4>详情页与体验打磨</h4>
+        <p>项目详情页（collection，五段式结构）；文章列表标签筛选（原生 JS，不引库）；文章长文目录与上下篇；404 页；favicon 与 og:image；启用 <code>jekyll-sitemap</code>；RSS 入口露出；成长页年度汇总。</p>
+        <p class="acc"><b>验收：</b>每个 featured 项目有详情页且含“背景-动作-结果” · 列表页可按标签过滤 · 分享链接有预览图 · Lighthouse SEO 通过</p>
+      </div>
+    </div>
+
+    <h3>6.1 内容准备清单（决定成败的不是代码）</h3>
+    <table>
+      <thead><tr><th>内容</th><th>要求</th><th>建议责任人</th><th>期次</th></tr></thead>
+      <tbody>
+        <tr><td>一句话定位 + 个人简介</td><td>≤ 40 字，含“做什么 + 给谁 + 结果”</td><td>用户</td><td>P0</td></tr>
+        <tr><td>头像、真实联系方式</td><td>头像 ≥ 400px；GitHub / 邮箱必填，微信可选</td><td>用户</td><td>P0</td></tr>
+        <tr><td>3 个项目的真实信息</td><td>角色、周期、至少 1 个量化指标、可点击仓库/复盘</td><td>用户</td><td>P0</td></tr>
+        <tr><td>「正在做」2–3 条</td><td>当前季度真实在做的事</td><td>用户</td><td>P0</td></tr>
+        <tr><td>8–12 条成长里程碑</td><td>回溯近两年，每条带证据链接</td><td>用户</td><td>P1</td></tr>
+        <tr><td>技能清单与等级</td><td>8–12 项，level≥3 必须有证据</td><td>用户</td><td>P1</td></tr>
+        <tr><td>4 篇可公开文章</td><td>覆盖 AI 应用 / 客服提效 / 工程实践三个主题</td><td>用户</td><td>P1–P2</td></tr>
+        <tr><td>项目详情文案</td><td>背景-约束-动作-结果-复盘，每篇 600–1200 字</td><td>用户</td><td>P2</td></tr>
+      </tbody>
+    </table>
+
+    <div class="callout info">
+      <b>排期建议</b>
+      P0 与“内容准备”并行：开发改结构的同时，用户整理 3 个项目与 8 条里程碑。若内容暂缺，<strong>宁可首页少一个分区，也不要放占位</strong>——空状态的观感远好于假数据。
+    </div>
+  </section>
+
+  <!-- ================= 07 ================= -->
+  <section id="s7">
+    <h2 class="sec"><span>07</span>风险与待确认</h2>
+
+    <h3>7.1 风险</h3>
+    <table>
+      <thead><tr><th>风险</th><th>表现</th><th>应对</th></tr></thead>
+      <tbody>
+        <tr><td>数据腐化</td><td>yml 建好后三个月不再更新，“正在做”变成“三个月前在做”</td><td>首页显示“数据截至 X 月”；把 now.yml 更新写进月度复盘流程；<code>updated</code> 字段超 90 天时首页显示提示</td></tr>
+        <tr><td>YAML 语法错误</td><td>一个缩进错误导致整站构建失败，Pages 直接不更新</td><td>统一 2 空格缩进、字符串含冒号加引号；本地 <code>jekyll build</code> 通过后再 push</td></tr>
+        <tr><td>双主题漏变量</td><td>新组件用了硬编码颜色，ocean 主题下对比度崩坏</td><td>Code Review 检查：<code>_sass</code> 下除两个 theme 文件外不允许出现十六进制色值</td></tr>
+        <tr><td>Pages 白名单</td><td>想加分页 / 自定义插件 / 构建脚本</td><td>只用 Liquid + 原生 JS；分页改为列表页 + 归档；不引入 <code>_plugins/</code></td></tr>
+        <tr><td>内容产能不足</td><td>页面建好但没有文章和项目可填，站点再次空转</td><td>P0 只要求 3 个项目 + 1 篇定位文；其余按“每月 1 篇复盘 + 1 条里程碑”的节奏补</td></tr>
+        <tr><td>图片拖慢首屏</td><td>项目封面用原图，移动端首屏变慢</td><td>封面统一压缩到 ≤ 200KB、尺寸 1200×675，使用 <code>loading="lazy"</code></td></tr>
+      </tbody>
+    </table>
+
+    <h3>7.2 需要你确认的问题</h3>
+    <ol>
+      <li><strong>站点主要给谁看？</strong> 求职/合作优先，还是自我记录优先？本方案按“对外优先”设计；若更偏自用，首页要再压缩项目区、放大「正在做」。</li>
+      <li><strong>三个项目能公开到什么程度？</strong> 工作项目若不能放仓库，是否可以用“脱敏复盘文章 + 指标”作为证据？这决定项目卡是否可点击。</li>
+      <li><strong>文章是否按系列组织？</strong> 建议先定三个主题（AI 应用 / 客服提效 / 工程实践），后续文章都挂到系列下，成长页的“输出”统计才有意义。</li>
+      <li><strong>微信是否公开？</strong> 公开二维码会带来陌生人添加；建议只放邮箱 + GitHub，微信放在“合作意向”之后。</li>
+      <li><strong>能否承诺月度复盘？</strong> “成长可见”的可信度依赖更新节奏；如果做不到每月，建议改为季度复盘，并把周期写进页面，避免承诺落空。</li>
+    </ol>
+
+    <div class="callout warn">
+      <b>下一步</b>
+      确认本方案（尤其是 7.2 的五个问题）后，再进入实施：先做 P0 的数据文件与首页改造，内容与结构同步落地。在确认前不改动任何代码。
+    </div>
+  </section>
+
+  <footer class="doc">
+    <p>本文档为方案版（v1），随确认意见更新。涉及代码的部分仅描述需求与验收点，具体实现由开发执行。</p>
+    <p>文件：docs/2026-12-16-workbench-plan.html · 生成日期：2026-12-16</p>
+  </footer>
+
+</div>
+</body>
+</html>
