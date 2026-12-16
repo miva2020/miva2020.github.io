@@ -9,7 +9,6 @@
   color-scheme: light;
 
   --bg:              #FBF7F1;                     // 页面底色 暖白
-  --surface:         #FFFFFF;                     // 浮起面（少量使用）
   --text:            #2B2622;                     // 主文字 墨棕
   --text-muted:      #6E635B;                     // 次要文字（对比度 ≥ 4.5:1）
   --accent:          #B4552F;                     // 唯一强调色 陶土
@@ -19,4 +18,17 @@
   --nav-bg:          rgba(251, 247, 241, 0.86);   // 导航毛玻璃底色
   --hover-bg:        rgba(43, 38, 34, 0.04);      // hover 极浅底
   --theme-color:     #FBF7F1;                     // 浏览器地址栏配色
+
+  // 代码块与语法高亮（浅色）
+  --code-bg:         #FFFFFF;
+  --code-border:     rgba(43, 38, 34, 0.14);
+  --hl-keyword:      #B4552F;
+  --hl-string:       #4F6B45;
+  --hl-comment:      #8A8078;
+  --hl-number:       #7A5A2E;
+  --hl-name:         #2B4A63;
+
+  // 图片：浅色不降亮
+  --img-dim:         1;
+  --selection-bg:    rgba(180, 85, 47, 0.16);
 }

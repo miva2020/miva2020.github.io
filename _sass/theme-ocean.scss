@@ -10,14 +10,26 @@
   color-scheme: dark;
 
   --bg:              #0F1419;                     // 页面底色 深海墨
-  --surface:         #161C22;                     // 浮起面（少量使用）
   --text:            #E8EDF2;                     // 主文字 近白
   --text-muted:      #9AA7B4;                     // 次要文字
   --accent:          #7FA8C9;                     // 唯一强调色 雾蓝
   --accent-contrast: #0F1419;                     // 强调色上的文字（反色）
   --accent-soft:     rgba(127, 168, 201, 0.12);   // 强调色浅底
-  --rule:            rgba(232, 237, 242, 0.14);   // 细线颜色
+  --rule:            rgba(232, 237, 242, 0.18);   // 细线颜色（深色下略提亮，0.14 偏弱）
   --nav-bg:          rgba(15, 20, 25, 0.86);      // 导航毛玻璃底色
   --hover-bg:        rgba(232, 237, 242, 0.05);   // hover 极浅底
   --theme-color:     #0F1419;                     // 浏览器地址栏配色
+
+  // 代码块与语法高亮（深色）
+  --code-bg:         #12181E;
+  --code-border:     rgba(232, 237, 242, 0.18);
+  --hl-keyword:      #8FB8D4;
+  --hl-string:       #A3BFA0;
+  --hl-comment:      #6E7C8A;
+  --hl-number:       #C9B18A;
+  --hl-name:         #D8E0E8;
+
+  // 图片：深色下轻微降亮，避免大面积反光
+  --img-dim:         0.92;
+  --selection-bg:    rgba(127, 168, 201, 0.22);
 }

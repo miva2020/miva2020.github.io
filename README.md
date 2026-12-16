@@ -26,11 +26,11 @@ jekyll serve
 
 内容都在 `_data/` 下，改数据不需要动模板：
 
-- 个人信息、起算年、签名：`_data/profile.yml`（数字条的年限由 `since` 派生）
+- 个人信息、起算年、签名、关于页正文与技能：`_data/profile.yml`（数字条的年限由 `since` 派生）
 - 正在做：`_data/now.yml`
-- 精选项目：`_data/projects.yml`（`featured: true` 才进首页）
-- 成长轨迹：`_data/growth.yml`
-- 顶部导航：`_data/navigation.yml`（P0 只指向首页锚点）
+- 精选项目：`_data/projects.yml`（`featured: true` 才进首页，`order` 控制顺序）
+- 成长轨迹：`_data/growth.yml`（首页只显示前 3 条）
+- 顶部导航：`_data/navigation.yml`（指向四个独立页面，`url` 必须带尾斜杠）
 - 站点标题、SEO、永久链接：`_config.yml`
 - 新建文章：`_posts/YYYY-MM-DD-标题.md`（自动套用 `_layouts/post.html`）
 - 主题颜色：`_sass/theme-warm.scss`、`_sass/theme-ocean.scss`；字号/间距/动效：`_sass/tokens.scss`
@@ -41,12 +41,16 @@ jekyll serve
 ```
 _config.yml              站点配置（含 _posts 默认 layout）
 index.html               首页（组装六段 includes）
+projects/ growth/ writing/ about/
+                         四个独立页面（均使用 _layouts/page.html）
 _layouts/default.html    全站布局
 _layouts/post.html       文章页布局
-_includes/               hero / stats / now / projects-preview / growth / posts-preview / header / footer / section-head
+_layouts/page.html       独立页面布局
+_includes/               hero / stats / now / growth / posts-preview / projects-preview /
+                         project-item / growth-item / post-item / section-head / header / footer
 _data/                   profile / now / projects / growth / navigation
 _posts/                  文章
-_sass/                   tokens / theme-warm / theme-ocean / main / cards / prose
+_sass/                   tokens / theme-warm / theme-ocean / main / cards / prose / page / syntax
 assets/css/style.scss    CSS 入口（唯一 CSS 入口）
 assets/js/               主题切换 + 每日短句
 ```

@@ -65,9 +65,15 @@
   margin-block: var(--space-5);
 }
 
+// ---- 图片：细线边框 + 主题降亮（深色 0.92，浅色 1）----
+.prose figure {
+  margin: 0;
+}
+
 .prose img {
   border-radius: var(--radius-1);
   border: 1px solid var(--rule);
+  filter: brightness(var(--img-dim, 1));
 }
 
 .prose figcaption {
@@ -91,9 +97,9 @@
 .prose .highlight {
   font-size: var(--fs-6);
   line-height: 1.7;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--code-border);
   border-radius: var(--radius-2);
-  background: var(--surface);
+  background: var(--code-bg);
   overflow-x: auto;
 }
 

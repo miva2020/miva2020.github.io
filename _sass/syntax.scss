@@ -1,0 +1,62 @@
+// ============================================================
+// _sass/syntax.scss — 代码高亮配色（rouge class 映射）
+// 作用：把 rouge 输出的高频 token 类映射到主题变量，深浅两套共用一套选择器。
+// 变量在 theme-warm.scss / theme-ocean.scss 中定义：--hl-keyword / --hl-string /
+// --hl-comment / --hl-number / --hl-name。
+// 说明：只覆盖高频 token，未覆盖的落到正文前景色（可读，只是不区分颜色）。
+// ============================================================
+
+.prose .highlight {
+  // 关键字：def / class / if / return 等
+  .k,
+  .kd,
+  .kn,
+  .kr,
+  .kt { color: var(--hl-keyword); }
+
+  // 字符串
+  .s,
+  .s1,
+  .s2,
+  .sb,
+  .sc,
+  .sd,
+  .se,
+  .sh,
+  .si,
+  .sx { color: var(--hl-string); }
+
+  // 注释
+  .c,
+  .c1,
+  .cm,
+  .cp,
+  .cs {
+    color: var(--hl-comment);
+    font-style: italic;
+  }
+
+  // 数字
+  .m,
+  .mf,
+  .mh,
+  .mi,
+  .mo,
+  .il { color: var(--hl-number); }
+
+  // 名称：函数名 / 类名 / 标签名 / 内建
+  .na,
+  .nb,
+  .nc,
+  .nf,
+  .nn,
+  .nt { color: var(--hl-name); }
+
+  // 运算符与标点：压低存在感
+  .o,
+  .p { color: var(--text-muted); }
+
+  // diff 增删
+  .gi { color: var(--hl-string); }
+  .gd { color: var(--hl-keyword); }
+}
