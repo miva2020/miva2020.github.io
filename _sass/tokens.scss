@@ -1,0 +1,79 @@
+// ============================================================
+// _sass/tokens.scss — 设计令牌（与主题无关，全站共用）
+// 作用：字号 / 行高 / 间距 / 圆角 / 动效 / 版心 的唯一来源。
+//       颜色令牌在 theme-warm.scss 与 theme-ocean.scss，本文件不定义颜色。
+// 引入位置：assets/css/style.scss 的第一个 @import（先令牌，后主题）。
+// ============================================================
+
+:root {
+  // ---- 字号：固定 6 级，不新增中间值 ----
+  --fs-1: 44px;   // Hero 主标题
+  --fs-2: 32px;   // 章节标题
+  --fs-3: 24px;   // 条目标题
+  --fs-4: 18px;   // 引导语 / 摘要
+  --fs-5: 16px;   // 正文
+  --fs-6: 14px;   // 元信息 / kicker
+
+  // ---- 行高 ----
+  --lh-tight: 1.25;
+  --lh-body: 1.75;
+
+  // ---- 行宽：34–38 汉字，正文一律用它 ----
+  --measure: 36em;
+
+  // ---- 间距：8px 基线 ----
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 48px;
+  --space-6: 64px;
+  --space-7: 96px;
+  --space-8: 120px;
+
+  // 章节纵向节奏：桌面 96px，移动端收到 64px
+  --section-y: 96px;
+
+  // ---- 圆角：14 / 8 / 999 三档 ----
+  --radius-1: 8px;
+  --radius-2: 14px;
+  --radius-full: 999px;
+
+  // ---- 动效：只允许 240 / 200 / 300 三档 ----
+  --dur-enter: 240ms;
+  --dur-hover: 200ms;
+  --dur-theme: 300ms;
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  // ---- 版心 ----
+  --width-wide: 1100px;
+  --width-narrow: 720px;
+
+  // ---- 字体族（实际 <link> 在 _layouts/default.html）----
+  // 标题思源宋体、正文思源黑体；手写体只给每日短句与签名
+  --font-title: "Noto Serif SC", "Songti SC", "STSong", "SimSun", Georgia, serif;
+  --font-body: "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --font-hand: "Ma Shan Zheng", "Noto Serif SC", "Songti SC", serif;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --fs-1: 32px;
+    --fs-2: 24px;
+    --fs-3: 18px;
+    --section-y: 64px;
+  }
+}
+
+// 动效开关：系统要求减少动态时，全站过渡与动画趋近于无
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

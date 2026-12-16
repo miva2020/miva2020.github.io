@@ -4,11 +4,17 @@
 // assets/css/style.scss — CSS 入口
 // 作用：文件顶部的 front matter（两行三横线）让 Jekyll 识别并编译输出
 //       /assets/css/style.css；下方用 @import 依次引入 _sass 下的 partial。
-// 引入顺序：先两套主题变量，再主布局，再组件卡片，最后短句区。
+// 引入顺序（不要随意调整）：
+//   1. tokens     设计令牌（字号/间距/动效），无颜色
+//   2. theme-warm 浅色主题颜色变量
+//   3. theme-ocean 深色主题颜色变量
+//   4. main       基础排版与页面骨架
+//   5. cards      列表型内容组件
+//   6. prose      文章正文（仅文章页使用）
 // ============================================================
 
+@import "tokens";
 @import "theme-warm";
 @import "theme-ocean";
 @import "main";
 @import "cards";
-@import "daily-quote";

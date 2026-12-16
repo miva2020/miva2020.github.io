@@ -1,19 +1,23 @@
 // ============================================================
-// _sass/theme-ocean.scss — 海盐天空主题变量
+// _sass/theme-ocean.scss — 海盐天空（深色主题）
 // 作用：定义 :root[data-theme="ocean"] 下全部颜色 CSS 变量。
+// 视觉方向 A：深色底 + 单一强调色雾蓝 #7FA8C9，细线代替阴影。
+// 说明：深色下强调色只用于链接/小面积，正文用 --text 保证对比度。
 // 被 assets/css/style.scss 通过 @import "theme-ocean" 引入。
 // ============================================================
 
 :root[data-theme="ocean"] {
-  --bg:           #F0F4FF;                          // 淡蓝白背景
-  --card-bg:      #FFFFFF;                          // 卡片背景
-  --text:         #1A237E;                          // 主文字 深蓝
-  --text-muted:   #5C6BC0;                          // 次要文字
-  --accent:       #42A5F5;                          // 强调色/按钮 天蓝
-  --tag-bg:       #E3F2FD;                          // 标签背景
-  --border:       rgba(26, 35, 126, 0.1);          // 边框/阴影基色
-  --shadow:       0 2px 8px rgba(26, 35, 126, 0.08);
-  --shadow-hover: 0 8px 24px rgba(26, 35, 126, 0.16);
-  --nav-bg:       rgba(240, 244, 255, 0.7);        // 导航栏毛玻璃背景
-  --avatar-grad:  linear-gradient(135deg, #42A5F5, #E3F2FD);
+  color-scheme: dark;
+
+  --bg:              #0F1419;                     // 页面底色 深海墨
+  --surface:         #161C22;                     // 浮起面（少量使用）
+  --text:            #E8EDF2;                     // 主文字 近白
+  --text-muted:      #9AA7B4;                     // 次要文字
+  --accent:          #7FA8C9;                     // 唯一强调色 雾蓝
+  --accent-contrast: #0F1419;                     // 强调色上的文字（反色）
+  --accent-soft:     rgba(127, 168, 201, 0.12);   // 强调色浅底
+  --rule:            rgba(232, 237, 242, 0.14);   // 细线颜色
+  --nav-bg:          rgba(15, 20, 25, 0.86);      // 导航毛玻璃底色
+  --hover-bg:        rgba(232, 237, 242, 0.05);   // hover 极浅底
+  --theme-color:     #0F1419;                     // 浏览器地址栏配色
 }
