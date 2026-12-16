@@ -3,13 +3,13 @@
      _layouts/default.html — 全站默认布局
      作用：定义 <head>（含 Google Fonts、style.css、防 FOUC 内联主题脚本）
            与 <body> 框架（header / main content / footer / JS）。
-     子页面通过 layout: default 继承，正文注入到 {{ content }}。
+     子页面通过 layout: default 继承，正文注入到 content 位置。
      ============================================================ -->
 <html lang="zh-CN" data-theme="{{ site.default_theme | default: 'warm' }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <!-- 标题 / description / canonical 全部由 {% seo %} 输出，此处不再手写，避免重复 -->
+    <!-- 标题 / description / canonical 全部由 jekyll-seo-tag 的 seo 标签输出，此处不再手写，避免重复 -->
     <meta name="theme-color" content="#FBF7F1">
 
     <!-- Google Fonts：思源宋体（标题）+ 思源黑体（正文）+ Ma Shan Zheng（仅每日短句与签名）-->
