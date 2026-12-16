@@ -32,6 +32,14 @@ plugins:
 # 永久链接：/年/月/日/标题，符合中文技术博客阅读习惯
 permalink: /:year/:month/:day/:title/
 
+# 默认值：_posts 下的文章统一使用 _layouts/post.html
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
 # kramdown 选项：允许在 Markdown 中用双空格换行
 kramdown:
   input: GFM

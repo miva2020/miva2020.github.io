@@ -1,0 +1,186 @@
+// ============================================================
+// _sass/prose.scss — 文章页排版
+// 作用：文章头、正文（段落/标题/列表/引用/代码/表格/图片）、上下篇导航。
+// 原则：正文行宽 36em（约 34–38 汉字）；细线代替阴影；代码块用圆角 14 + 细线。
+// 仅在文章页（_layouts/post.html）生效。
+// ============================================================
+
+// ---- 文章头 ----
+.post-head {
+  padding-block: var(--space-6) var(--space-4);
+}
+
+.post-heading {
+  font-family: var(--font-title);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  margin-top: var(--space-2);
+}
+
+.post-lead {
+  margin-top: var(--space-3);
+  font-size: var(--fs-4);
+  color: var(--text-muted);
+  max-width: var(--measure);
+}
+
+// ---- 正文 ----
+.prose {
+  max-width: var(--measure);
+  padding-bottom: var(--space-6);
+  font-size: var(--fs-5);
+  line-height: var(--lh-body);
+}
+
+.prose > * + * { margin-top: var(--space-3); }
+
+.prose h2 {
+  font-family: var(--font-title);
+  font-size: var(--fs-2);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  margin-top: var(--space-6);
+}
+
+.prose h3 {
+  font-family: var(--font-title);
+  font-size: var(--fs-3);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  margin-top: var(--space-5);
+}
+
+.prose h4 {
+  font-size: var(--fs-4);
+  font-weight: 600;
+  margin-top: var(--space-4);
+}
+
+.prose h2 + *,
+.prose h3 + *,
+.prose h4 + * { margin-top: var(--space-2); }
+
+.prose ul,
+.prose ol {
+  padding-left: var(--space-3);
+}
+
+.prose li + li { margin-top: var(--space-1); }
+
+.prose strong { font-weight: 700; }
+
+.prose blockquote {
+  padding-left: var(--space-3);
+  border-left: 1px solid var(--rule);
+  color: var(--text-muted);
+}
+
+.prose hr {
+  border: 0;
+  border-top: 1px solid var(--rule);
+  margin-block: var(--space-5);
+}
+
+.prose img {
+  border-radius: var(--radius-1);
+  border: 1px solid var(--rule);
+}
+
+.prose figcaption {
+  margin-top: var(--space-1);
+  font-size: var(--fs-6);
+  color: var(--text-muted);
+}
+
+// ---- 行内代码 ----
+.prose code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  padding: 1px 5px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-1);
+  background: var(--accent-soft);
+}
+
+// ---- 代码块（rouge 输出 .highlight 容器）----
+.prose pre,
+.prose .highlight {
+  font-size: var(--fs-6);
+  line-height: 1.7;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-2);
+  background: var(--surface);
+  overflow-x: auto;
+}
+
+.prose pre {
+  padding: var(--space-2);
+}
+
+.prose .highlight pre {
+  border: 0;
+  border-radius: 0;
+  padding: var(--space-2);
+  background: transparent;
+}
+
+.prose pre code {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: inherit;
+}
+
+// ---- 表格 ----
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--fs-6);
+}
+
+.prose th,
+.prose td {
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  font-weight: 600;
+  border-bottom-color: var(--text-muted);
+}
+
+// ---- 上下篇导航 ----
+.post-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  padding-block: var(--space-5) var(--space-6);
+  border-top: 1px solid var(--rule);
+  font-family: var(--font-title);
+  font-size: var(--fs-4);
+}
+
+.post-nav a {
+  color: var(--text);
+  display: block;
+}
+
+.post-nav a:hover { color: var(--accent); text-decoration: none; }
+
+.post-nav .kicker {
+  margin-bottom: var(--space-1);
+}
+
+.post-nav-next { text-align: right; }
+
+@media (max-width: 640px) {
+  .post-nav {
+    grid-template-columns: 1fr;
+    gap: var(--space-3);
+  }
+
+  .post-nav-next { text-align: left; }
+}

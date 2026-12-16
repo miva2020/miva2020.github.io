@@ -1,0 +1,39 @@
+---
+layout: default
+---
+<!-- ============================================================
+     _layouts/post.html — 文章页布局
+     组成：文章头（分类 · 日期 + 标题 + 摘要）→ 正文（.prose）→ 上下篇导航（细线）。
+     作用：修复文章 {{ content }} 直接进 <main> 缺容器与正文样式的问题；
+           正文样式见 _sass/prose.scss。
+     ============================================================ -->
+<article class="post container container--narrow">
+  <header class="post-head">
+    <span class="kicker">
+      {% if page.categories.size > 0 %}{{ page.categories | join: " · " }} · {% endif %}{{ page.date | date: "%Y-%m-%d" }}
+    </span>
+    <h1 class="post-heading">{{ page.title }}</h1>
+    {% if page.description %}<p class="post-lead">{{ page.description }}</p>{% endif %}
+  </header>
+
+  <div class="prose">
+    {{ content }}
+  </div>
+
+  {% if page.previous or page.next %}
+    <nav class="post-nav" aria-label="上下篇导航">
+      {% if page.previous %}
+        <a class="post-nav-prev" href="{{ page.previous.url | relative_url }}">
+          <span class="kicker">上一篇</span>
+          {{ page.previous.title }}
+        </a>
+      {% endif %}
+      {% if page.next %}
+        <a class="post-nav-next" href="{{ page.next.url | relative_url }}">
+          <span class="kicker">下一篇</span>
+          {{ page.next.title }}
+        </a>
+      {% endif %}
+    </nav>
+  {% endif %}
+</article>
