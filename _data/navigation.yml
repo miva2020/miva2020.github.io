@@ -1,0 +1,25 @@
+# ============================================================================
+# _data/navigation.yml — 顶部导航（_includes/header.html 数据源）
+# 作用：按 weight 升序渲染导航项；P0 只指向首页锚点，独立页面留到 P1。
+# 字段：
+#   label   显示文字
+#   url     目标地址，首页锚点写成 /#now 形式，兼容文章页跳转
+#   weight  排序权重，小的在前
+# 说明：锚点 id 在 index.html 中定义（now / work / growth / writing）。
+# ============================================================================
+
+- label: 正在做
+  url: "/#now"
+  weight: 10
+
+- label: 项目
+  url: "/#work"
+  weight: 20
+
+- label: 成长
+  url: "/#growth"
+  weight: 30
+
+- label: 文章
+  url: "/#writing"
+  weight: 40

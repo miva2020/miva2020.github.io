@@ -1,0 +1,29 @@
+# ============================================================================
+# _data/profile.yml — 个人信息（首页 Hero / 数字条 / 页脚签名数据源）
+# 作用：被 _includes/hero.html、_includes/stats.html、_includes/footer.html 读取。
+# 说明：站点标题、SEO 等仍由 _config.yml 负责，此文件只放「人」的信息。
+# 字段：
+#   name        姓名（正文用）
+#   name_en     英文名（Hero 上的小字标识，全大写书写）
+#   role        当前岗位
+#   tagline     Hero 主标题下的一句话（不超过 30 字）
+#   bio         补充说明（2 行以内）
+#   location    所在城市
+#   since       职业起算年（纯数字，不加引号；数字条的工作年限由它派生）
+#   signature   手写体签名文案（Ma Shan Zheng），也可以写一句座右铭
+#   social      github / email / wechat；值为 # 时不渲染为可点链接
+# ============================================================================
+
+name: Maris
+name_en: MARIS
+role: AI 应用开发工程师
+tagline: 把大模型接进真实业务流程，让客服少熬一点夜。
+bio: 目前在电商客服场景做 AI 提效，关注检索、对话摘要与业务流程编排。
+location: 杭州
+since: 2023
+signature: 慢慢来，比较快。
+
+social:
+  github: "https://github.com/miva2020"
+  email: "#"   # TODO: 替换为真实邮箱
+  wechat: "#"  # TODO: 替换为真实微信号或删掉该行
