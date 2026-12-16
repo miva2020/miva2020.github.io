@@ -27,3 +27,28 @@ social:
   github: "https://github.com/miva2020"
   email: "#"   # TODO: 替换为真实邮箱
   wechat: "#"  # TODO: 替换为真实微信号或删掉该行
+
+# 关于页正文（支持 Markdown，用空行分段）
+about: |
+  TODO：第一段，写你现在在做什么、关心什么问题，2–3 句即可。
+
+  TODO：第二段，写你是怎么走到这里的，或者你相信的做事方式。
+
+# 关于页技能分组；items 会渲染成细线标签
+skills:
+  - group: 工程
+    items:
+      - Python
+      - FastAPI
+      - Vue
+
+  - group: AI 应用
+    items:
+      - 检索增强
+      - 对话摘要
+      - Prompt 设计
+
+  - group: 数据与评估
+    items:
+      - 标注体系
+      - 离线评估

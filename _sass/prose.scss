@@ -6,24 +6,7 @@
 // ============================================================
 
 // ---- 文章头 ----
-.post-head {
-  padding-block: var(--space-6) var(--space-4);
-}
-
-.post-heading {
-  font-family: var(--font-title);
-  font-size: var(--fs-1);
-  font-weight: 600;
-  line-height: var(--lh-tight);
-  margin-top: var(--space-2);
-}
-
-.post-lead {
-  margin-top: var(--space-3);
-  font-size: var(--fs-4);
-  color: var(--text-muted);
-  max-width: var(--measure);
-}
+// .post-head / .post-heading / .post-lead 与独立页共用，声明在 _sass/page.scss
 
 // ---- 正文 ----
 .prose {

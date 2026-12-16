@@ -193,21 +193,25 @@ button:focus-visible {
 }
 
 .hero .social {
+  margin-top: var(--space-4);
+}
+
+// 社交链接（Hero 与关于页共用）
+.social {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-3);
-  margin-top: var(--space-4);
   list-style: none;
 }
 
-.hero .social a {
+.social a {
   font-size: var(--fs-6);
   color: var(--text-muted);
   border-bottom: 1px solid var(--rule);
   padding-bottom: 2px;
 }
 
-.hero .social a:hover {
+.social a:hover {
   color: var(--accent);
   border-color: var(--accent);
   text-decoration: none;

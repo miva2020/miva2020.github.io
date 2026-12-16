@@ -5,3 +5,40 @@ kicker: 05 / ABOUT
 lead: TODO：一句话自我介绍，例如「在电商客服场景做 AI 提效的工程师」。
 description: 自我介绍、技能与联系方式。
 ---
+
+<div class="prose about-body">
+  {{ site.data.profile.about | markdownify }}
+</div>
+
+{% if site.data.profile.skills and site.data.profile.skills.size > 0 %}
+  <section class="about-section">
+    <h2 class="about-heading">技能</h2>
+    <div class="about-skills">
+      {% for group in site.data.profile.skills %}
+        <div class="skill-group">
+          <h3 class="skill-group-name">{{ group.group }}</h3>
+          <ul class="tag-list">
+            {% for item in group.items %}
+              <li class="tag">{{ item }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+<section class="about-section">
+  <h2 class="about-heading">联系</h2>
+  <ul class="social">
+    {% if site.data.profile.social.github and site.data.profile.social.github != "#" %}
+      <li><a href="{{ site.data.profile.social.github }}" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+    {% endif %}
+    {% if site.data.profile.social.email and site.data.profile.social.email != "#" %}
+      <li><a href="mailto:{{ site.data.profile.social.email }}">邮箱</a></li>
+    {% endif %}
+    {% if site.data.profile.social.wechat and site.data.profile.social.wechat != "#" %}
+      <li><span>微信 {{ site.data.profile.social.wechat }}</span></li>
+    {% endif %}
+  </ul>
+</section>

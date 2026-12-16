@@ -1,0 +1,82 @@
+// ============================================================
+// _sass/page.scss — 独立页面壳（projects / growth / writing / about）
+// 作用：页头（与文章页共用声明）、年份分组标题、关于页技能分组。
+// 依赖：tokens.scss 的字号/间距，theme-*.scss 的颜色。
+// 说明：.page-head 系列同时作用于 .post-head，避免两处重复声明。
+// ============================================================
+
+.page {
+  padding-bottom: var(--space-7);
+}
+
+// ---- 页头：文章页与独立页共用 ----
+.page-head,
+.post-head {
+  padding-block: var(--space-6) var(--space-4);
+}
+
+.page-heading,
+.post-heading {
+  font-family: var(--font-title);
+  font-size: var(--fs-1);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  margin-top: var(--space-2);
+}
+
+.page-lead,
+.post-lead {
+  margin-top: var(--space-3);
+  font-size: var(--fs-4);
+  color: var(--text-muted);
+  max-width: var(--measure);
+}
+
+// ---- 年份分组（/writing/）----
+.year-block {
+  margin-bottom: var(--space-6);
+}
+
+.year-heading {
+  font-family: var(--font-title);
+  font-size: var(--fs-2);
+  font-weight: 600;
+  line-height: var(--lh-tight);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: var(--space-3);
+}
+
+// ---- 关于页 ----
+.about-body {
+  padding-bottom: 0;
+}
+
+.about-section {
+  margin-top: var(--space-6);
+}
+
+.about-heading {
+  font-family: var(--font-title);
+  font-size: var(--fs-3);
+  font-weight: 600;
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: var(--space-3);
+}
+
+.about-skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+}
+
+.skill-group-name {
+  font-size: var(--fs-6);
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.skill-group .tag-list {
+  margin-top: var(--space-2);
+}
