@@ -1,13 +1,15 @@
 # 我的技术笔记
 
-个人技术博客，基于 Jekyll 3.9 + GitHub Pages，带「奶油暖阳」和「海盐天空」双主题切换。
+个人技术博客，基于 Jekyll 3.9 + GitHub Pages，带「奶油暖阳」（浅色）和「海盐天空」（深色）双主题切换。
+首页为个人工作台结构：Hero + 数字条 → 正在做 → 精选项目 → 成长轨迹 → 最新文章。
 
 ## 本地预览
 
-需要 Ruby + Jekyll：
+需要 Ruby + Jekyll 3.9：
 
 ```bash
-gem install bundler jekyll
+gem install jekyll -v 3.9.3
+gem install jekyll-feed jekyll-seo-tag
 jekyll serve
 ```
 
@@ -22,22 +24,30 @@ jekyll serve
 
 ## 自定义
 
-- 作者信息、站点标题：`_config.yml`
-- 项目作品：`_data/projects.yml`
-- 新建文章：`_posts/YYYY-MM-DD-标题.md`
-- 主题颜色变量：`_sass/theme-warm.scss`、`_sass/theme-ocean.scss`
-- 每日短句：`assets/js/daily-quote.js` 顶部 `quotes` 数组
+内容都在 `_data/` 下，改数据不需要动模板：
+
+- 个人信息、起算年、签名：`_data/profile.yml`（数字条的年限由 `since` 派生）
+- 正在做：`_data/now.yml`
+- 精选项目：`_data/projects.yml`（`featured: true` 才进首页）
+- 成长轨迹：`_data/growth.yml`
+- 顶部导航：`_data/navigation.yml`（P0 只指向首页锚点）
+- 站点标题、SEO、永久链接：`_config.yml`
+- 新建文章：`_posts/YYYY-MM-DD-标题.md`（自动套用 `_layouts/post.html`）
+- 主题颜色：`_sass/theme-warm.scss`、`_sass/theme-ocean.scss`；字号/间距/动效：`_sass/tokens.scss`
+- 每日短句：`assets/js/daily-quote.js` 顶部 `quotes` 数组（显示在页脚）
 
 ## 文件结构
 
 ```
-_config.yml              站点配置
-index.html               首页（组装各 includes）
-_layouts/default.html    默认布局
-_includes/               可复用片段（header/footer/hero/daily-quote/posts-preview/projects-preview）
-_data/projects.yml       项目数据
+_config.yml              站点配置（含 _posts 默认 layout）
+index.html               首页（组装六段 includes）
+_layouts/default.html    全站布局
+_layouts/post.html       文章页布局
+_includes/               hero / stats / now / projects-preview / growth / posts-preview / header / footer / section-head
+_data/                   profile / now / projects / growth / navigation
 _posts/                  文章
-_sass/                   SCSS 主题与组件
-assets/css/style.scss    CSS 入口
+_sass/                   tokens / theme-warm / theme-ocean / main / cards / prose
+assets/css/style.scss    CSS 入口（唯一 CSS 入口）
 assets/js/               主题切换 + 每日短句
 ```
+

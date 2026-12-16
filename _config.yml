@@ -57,6 +57,4 @@ exclude:
   - Gemfile.lock
   - node_modules
   - vendor
-
-# 文章分页（首页只显示前 3 篇，index.html 用 site.posts | limit:3）
-paginate: 5
+  - P0-改动清单.md
