@@ -9,11 +9,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>
-      {% if page.title %}{{ page.title }} - {% endif %}{{ site.title }}
-    </title>
-    <meta name="description" content="{{ page.description | default: site.description }}">
-    <link rel="canonical" href="{{ page.url | absolute_url }}">
+    <!-- 标题 / description / canonical 全部由 {% seo %} 输出，此处不再手写，避免重复 -->
+    <meta name="theme-color" content="#FBF7F1">
 
     <!-- Google Fonts：思源宋体（标题）+ 思源黑体（正文）+ Ma Shan Zheng（仅每日短句与签名）-->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -40,7 +37,7 @@
   <body>
     {% include header.html %}
 
-    <main>
+    <main id="main">
       {{ content }}
     </main>
 

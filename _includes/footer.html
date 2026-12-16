@@ -1,12 +1,16 @@
 <!-- ============================================================
      _includes/footer.html — 页脚
-     版权信息 + 友情链接占位（链接均指向 #，部署后替换为真实地址）。
+     组成：每日短句（手写体，一行，由 assets/js/daily-quote.js 注入）+ 版权信息。
+     每日短句从原来的独立区块降级到这里；不再保留友情链接。
      ============================================================ -->
 <footer class="site-footer">
-  <nav class="friend-links" aria-label="友情链接">
-    <a href="#">友情链接 1</a>
-    <a href="#">友情链接 2</a>
-    <a href="#">友情链接 3</a>
-  </nav>
-  <p>&copy; {{ site.time | date: "%Y" }} {{ site.author.name }} · 由 <a href="https://jekyllrb.com/" target="_blank" rel="noopener noreferrer">Jekyll</a> 驱动</p>
+  <div class="container">
+    <p class="footer-quote">
+      <span class="footer-quote-text">今天也是值得记录的一天 ✨</span>
+    </p>
+    <p class="copyright">
+      &copy; {{ site.time | date: "%Y" }} {{ site.data.profile.name | default: site.author.name }} · 由
+      <a href="https://jekyllrb.com/" target="_blank" rel="noopener noreferrer">Jekyll</a> 驱动
+    </p>
+  </div>
 </footer>

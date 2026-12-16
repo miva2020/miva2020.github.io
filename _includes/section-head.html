@@ -1,0 +1,15 @@
+<!-- ============================================================
+     _includes/section-head.html — 章节头组件（序号 kicker + 标题 + 可选引导语）
+     用法：
+       {% include section-head.html index="01" label="NOW" title="正在做" lead="一句话总述" %}
+     参数：
+       include.index  两位序号，如 01
+       include.label  英文小标，全大写，如 SELECTED WORK
+       include.title  中文标题
+       include.lead   可选引导语，不加则不渲染
+     ============================================================ -->
+<div class="section-head">
+  <span class="kicker">{{ include.index }} / {{ include.label }}</span>
+  <h2>{{ include.title }}</h2>
+  {% if include.lead %}<p class="section-lead">{{ include.lead }}</p>{% endif %}
+</div>
