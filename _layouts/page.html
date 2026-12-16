@@ -1,0 +1,18 @@
+---
+layout: default
+---
+<!-- ============================================================
+     _layouts/page.html — 通用独立页面布局（projects / growth / writing / about）
+     组成：页头（kicker + 标题 + 引导语）+ 正文。
+     与文章页共用页头样式：.page-head 与 .post-head 在 _sass/page.scss 中合并声明。
+     front matter 可选字段：kicker / lead / wide（true 时用宽版心）。
+     ============================================================ -->
+<article class="page container{% if page.wide %} container--wide{% endif %}">
+  <header class="page-head">
+    {% if page.kicker %}<span class="kicker">{{ page.kicker }}</span>{% endif %}
+    <h1 class="page-heading">{{ page.title }}</h1>
+    {% if page.lead %}<p class="page-lead">{{ page.lead }}</p>{% endif %}
+  </header>
+
+  {{ content }}
+</article>

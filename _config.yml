@@ -58,3 +58,4 @@ exclude:
   - node_modules
   - vendor
   - P0-改动清单.md
+  - P1-改动清单.md
