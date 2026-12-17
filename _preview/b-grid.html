@@ -1,0 +1,203 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>方向 B · 瑞士网格档案</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #e9e8e5; padding: 28px 20px; font-family: "Noto Sans CJK SC", sans-serif; -webkit-font-smoothing: antialiased; }
+  .cap { width: 1440px; margin: 0 auto 10px; height: 26px; font-size: 12px; letter-spacing: .14em; color: #6b6b68; display: flex; gap: 14px; align-items: center; }
+  .cap b { color: #23231f; font-weight: 500; letter-spacing: .06em; }
+  .frame { width: 1440px; height: 1150px; margin: 0 auto 26px; overflow: hidden; position: relative; }
+  .wrap { width: 1100px; margin: 0 auto; position: relative; height: 100%; }
+
+  .light { --bg:#F6F6F4; --text:#101010; --muted:#6A6A68; --accent:#D2451E; --line:#DCDCD8; --grid:#E4E4E0; --band:#EDEDE9; }
+  .dark  { --bg:#0B0B0C; --text:#F0F0EE; --muted:#8C8C8A; --accent:#FF6A3D; --line:#262628; --grid:#1C1C1E; --band:#131315; }
+
+  .frame { background: var(--bg); color: var(--text); font-size: 15px; line-height: 1.7; }
+
+  /* 竖向网格线：整页可见，档案感的关键 */
+  .grid { position: absolute; inset: 0; pointer-events: none; }
+  .grid i { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--grid); }
+  .grid i:nth-child(1){ left: 0; } .grid i:nth-child(2){ left: 25%; }
+  .grid i:nth-child(3){ left: 50%; } .grid i:nth-child(4){ left: 75%; } .grid i:nth-child(5){ right: 0; }
+
+  .mono { font-family: "DejaVu Sans Mono", "Noto Sans Mono CJK SC", monospace; font-size: 10px; letter-spacing: .1em; }
+
+  .nav { height: 62px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); position: relative; z-index: 2; }
+  .brand { font-size: 14px; font-weight: 600; letter-spacing: .02em; }
+  .brand span { color: var(--muted); font-weight: 400; margin-left: 10px; }
+  .nav ul { display: flex; gap: 30px; list-style: none; font-size: 12px; color: var(--muted); }
+  .nav li.on { color: var(--text); }
+
+  .hero { padding-top: 44px; position: relative; z-index: 2; }
+  .kicker-row { display: grid; grid-template-columns: 160px 1fr; }
+  .kicker-row .mono { color: var(--muted); padding-top: 10px; }
+  h1 { font-size: 54px; font-weight: 500; line-height: 1.16; letter-spacing: -.01em; max-width: 13.2em; }
+  .bio { margin-top: 20px; color: var(--muted); max-width: 34em; font-size: 15px; }
+  .links { margin-top: 14px; display: flex; gap: 20px; font-size: 12px; }
+  .links u { text-decoration: none; border-bottom: 1px solid var(--line); padding-bottom: 2px; }
+
+  .stats { margin-top: 38px; display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid var(--text); position: relative; z-index: 2; }
+  .stat { padding: 16px 18px 20px 0; }
+  .stat + .stat { border-left: 1px solid var(--line); padding-left: 18px; }
+  .v { display: block; font-size: 34px; font-weight: 500; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .l { display: block; margin-top: 4px; }
+
+  .sec { margin-top: 34px; position: relative; z-index: 2; }
+  .shead { display: grid; grid-template-columns: 160px 1fr; align-items: baseline; border-bottom: 1px solid var(--text); padding-bottom: 10px; }
+  .shead .mono { color: var(--accent); }
+  .shead h2 { font-size: 22px; font-weight: 500; letter-spacing: .01em; }
+
+  /* 表格式条目 */
+  .th, .tr { display: grid; grid-template-columns: 160px 1fr 220px 200px; gap: 0 24px; align-items: baseline; }
+  .th { padding: 10px 0 8px; border-bottom: 1px solid var(--line); color: var(--muted); }
+  .tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .tr .yr { font-family: "DejaVu Sans Mono", monospace; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .tr .nm { font-size: 19px; font-weight: 500; letter-spacing: -.005em; }
+  .tr .nm small { display: block; font-size: 12px; font-weight: 400; color: var(--muted); margin-top: 3px; letter-spacing: 0; }
+  .tr .role { font-size: 12px; color: var(--muted); }
+  .tr .res { font-size: 12px; font-variant-numeric: tabular-nums; }
+  .tr .res b { font-weight: 600; font-size: 15px; margin-right: 4px; }
+  .tr.on .nm { color: var(--accent); }
+
+  .wrow { display: grid; grid-template-columns: 160px 1fr 200px; gap: 0 24px; align-items: baseline; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .wrow .d { font-family: "DejaVu Sans Mono", monospace; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .wrow .t { font-size: 15px; }
+  .wrow .k { font-size: 11px; color: var(--muted); text-align: right; }
+
+  .foot { position: absolute; left: 0; right: 0; bottom: 22px; display: flex; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 10px; color: var(--muted); }
+  .foot .mono { letter-spacing: .08em; }
+</style>
+
+<div class="cap"><b>方向 B · 瑞士网格档案</b> LIGHT / 冷白</div>
+<div class="frame light">
+  <div class="wrap">
+    <div class="grid"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="nav">
+      <div class="brand">Maris <span>AI 应用开发工程师</span></div>
+      <ul><li class="on">项目</li><li>成长</li><li>文章</li><li>关于</li></ul>
+    </div>
+
+    <div class="hero">
+      <div class="kicker-row">
+        <div class="mono">HANGZHOU / 2026</div>
+        <div>
+          <h1>把大模型接进真实业务流程，让客服少熬一点夜。</h1>
+          <p class="bio">目前在电商客服场景做 AI 提效，关注检索、对话摘要与业务流程编排。</p>
+          <div class="links"><u>GitHub</u><u>邮箱</u><u>微信 maris</u></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="v">12</span><span class="l mono">ARTICLES</span></div>
+      <div class="stat"><span class="v">3</span><span class="l mono">PROJECTS</span></div>
+      <div class="stat"><span class="v">3</span><span class="l mono">YEARS SHIPPING</span></div>
+      <div class="stat"><span class="v">2026.12</span><span class="l mono">LAST UPDATE</span></div>
+    </div>
+
+    <div class="sec">
+      <div class="shead">
+        <div class="mono">02 / SELECTED WORK</div>
+        <h2>精选项目</h2>
+      </div>
+      <div class="th mono"><span>YEAR</span><span>PROJECT</span><span>ROLE</span><span>RESULT</span></div>
+      <div class="tr on">
+        <span class="yr">2025</span>
+        <span class="nm">客服 AI 提效助手<small>对话摘要 · 情绪识别 · 日均 10w 会话</small></span>
+        <span class="role">主要负责人 · 从 0 到 1</span>
+        <span class="res"><b>-40%</b>摘要耗时</span>
+      </div>
+      <div class="tr">
+        <span class="yr">2025</span>
+        <span class="nm">个人知识库<small>Markdown → 语义图谱 · 自然语言问答</small></span>
+        <span class="role">独立开发 · 持续迭代</span>
+        <span class="res"><b>300+</b>收录笔记</span>
+      </div>
+      <div class="tr">
+        <span class="yr">2024</span>
+        <span class="nm">检索效果评估台<small>RAG 离线评估 · 标注体系 · 每周回归</small></span>
+        <span class="role">独立开发 · 已上线</span>
+        <span class="res"><b>0.88</b>命中准确率</span>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="shead">
+        <div class="mono">04 / WRITING</div>
+        <h2>最近文章</h2>
+      </div>
+      <div class="wrow"><span class="d">2026.08.25</span><span class="t">你好，欢迎来到我的技术笔记</span><span class="k">随笔 · 8 分钟</span></div>
+      <div class="wrow"><span class="d">2026.08.02</span><span class="t">把客服摘要链路的延迟从 3.2s 压到 1.9s</span><span class="k">工程 · 14 分钟</span></div>
+      <div class="wrow"><span class="d">2026.07.19</span><span class="t">检索评估为什么总在离线集上作弊</span><span class="k">评估 · 11 分钟</span></div>
+    </div>
+
+    <div class="foot"><span>© 2026 Maris</span><span class="mono">HANGZHOU · 2026</span></div>
+  </div>
+</div>
+
+<div class="cap"><b>方向 B · 瑞士网格档案</b> DARK / 石墨</div>
+<div class="frame dark">
+  <div class="wrap">
+    <div class="grid"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="nav">
+      <div class="brand">Maris <span>AI 应用开发工程师</span></div>
+      <ul><li class="on">项目</li><li>成长</li><li>文章</li><li>关于</li></ul>
+    </div>
+
+    <div class="hero">
+      <div class="kicker-row">
+        <div class="mono">HANGZHOU / 2026</div>
+        <div>
+          <h1>把大模型接进真实业务流程，让客服少熬一点夜。</h1>
+          <p class="bio">目前在电商客服场景做 AI 提效，关注检索、对话摘要与业务流程编排。</p>
+          <div class="links"><u>GitHub</u><u>邮箱</u><u>微信 maris</u></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><span class="v">12</span><span class="l mono">ARTICLES</span></div>
+      <div class="stat"><span class="v">3</span><span class="l mono">PROJECTS</span></div>
+      <div class="stat"><span class="v">3</span><span class="l mono">YEARS SHIPPING</span></div>
+      <div class="stat"><span class="v">2026.12</span><span class="l mono">LAST UPDATE</span></div>
+    </div>
+
+    <div class="sec">
+      <div class="shead">
+        <div class="mono">02 / SELECTED WORK</div>
+        <h2>精选项目</h2>
+      </div>
+      <div class="th mono"><span>YEAR</span><span>PROJECT</span><span>ROLE</span><span>RESULT</span></div>
+      <div class="tr on">
+        <span class="yr">2025</span>
+        <span class="nm">客服 AI 提效助手<small>对话摘要 · 情绪识别 · 日均 10w 会话</small></span>
+        <span class="role">主要负责人 · 从 0 到 1</span>
+        <span class="res"><b>-40%</b>摘要耗时</span>
+      </div>
+      <div class="tr">
+        <span class="yr">2025</span>
+        <span class="nm">个人知识库<small>Markdown → 语义图谱 · 自然语言问答</small></span>
+        <span class="role">独立开发 · 持续迭代</span>
+        <span class="res"><b>300+</b>收录笔记</span>
+      </div>
+      <div class="tr">
+        <span class="yr">2024</span>
+        <span class="nm">检索效果评估台<small>RAG 离线评估 · 标注体系 · 每周回归</small></span>
+        <span class="role">独立开发 · 已上线</span>
+        <span class="res"><b>0.88</b>命中准确率</span>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="shead">
+        <div class="mono">04 / WRITING</div>
+        <h2>最近文章</h2>
+      </div>
+      <div class="wrow"><span class="d">2026.08.25</span><span class="t">你好，欢迎来到我的技术笔记</span><span class="k">随笔 · 8 分钟</span></div>
+      <div class="wrow"><span class="d">2026.08.02</span><span class="t">把客服摘要链路的延迟从 3.2s 压到 1.9s</span><span class="k">工程 · 14 分钟</span></div>
+      <div class="wrow"><span class="d">2026.07.19</span><span class="t">检索评估为什么总在离线集上作弊</span><span class="k">评估 · 11 分钟</span></div>
+    </div>
+
+    <div class="foot"><span>© 2026 Maris</span><span class="mono">HANGZHOU · 2026</span></div>
+  </div>
+</div>

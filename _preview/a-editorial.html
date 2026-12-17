@@ -1,0 +1,185 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>方向 A · 编辑精修</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: #e9e8e5; padding: 28px 20px;
+    font-family: "Noto Sans CJK SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .cap {
+    width: 1440px; margin: 0 auto 10px; height: 26px;
+    font-size: 12px; letter-spacing: .14em; color: #6b6b68;
+    display: flex; gap: 14px; align-items: center;
+  }
+  .cap b { color: #23231f; font-weight: 500; letter-spacing: .06em; }
+  .frame {
+    width: 1440px; height: 1150px; margin: 0 auto 26px;
+    overflow: hidden; position: relative;
+  }
+  .wrap { width: 1100px; margin: 0 auto; }
+
+  /* ---------- 浅色 ---------- */
+  .light {
+    --bg: #FBF7F1; --text: #2B2622; --muted: #6E635B; --accent: #B4552F;
+    --rule: rgba(43,38,34,.14); --soft: rgba(43,38,34,.08); --strong: rgba(43,38,34,.30);
+    background: var(--bg); color: var(--text);
+  }
+  .dark {
+    --bg: #0F1419; --text: #DDE4EA; --muted: #8E9BA8; --accent: #7FA8C9;
+    --rule: rgba(232,237,242,.16); --soft: rgba(232,237,242,.09); --strong: rgba(232,237,242,.32);
+    background: var(--bg); color: var(--text);
+  }
+  .frame { color: var(--text); font-family: "Noto Sans CJK SC", sans-serif; font-size: 16px; line-height: 1.75; }
+
+  .nav { display: flex; align-items: center; justify-content: space-between; height: 66px; border-bottom: 1px solid var(--rule); }
+  .brand { font-family: "Noto Serif CJK SC", serif; font-size: 18px; font-weight: 600; }
+  .brand span { font-family: "Noto Sans CJK SC", sans-serif; font-size: 11px; color: var(--muted); letter-spacing: .16em; margin-left: 8px; font-weight: 400; }
+  .nav ul { display: flex; gap: 24px; list-style: none; font-size: 13px; color: var(--muted); }
+  .nav li.on { color: var(--text); border-bottom: 1px solid var(--accent); padding-bottom: 2px; }
+
+  .hero { padding: 62px 0 0; }
+  .kick { font-size: 11px; letter-spacing: .16em; color: var(--muted); }
+  h1 {
+    font-family: "Noto Serif CJK SC", serif; font-weight: 600;
+    font-size: 60px; line-height: 1.24; letter-spacing: 0;
+    margin-top: 14px; max-width: 13.2em;
+  }
+  .bio { margin-top: 22px; font-size: 16px; color: var(--muted); max-width: 36em; }
+  .social { margin-top: 16px; display: flex; gap: 22px; font-size: 13px; color: var(--muted); }
+  .social b { font-weight: 400; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
+
+  .stats { margin-top: 40px; display: grid; grid-template-columns: repeat(4,1fr); border-top: 1px solid var(--strong); }
+  .stat { padding-top: 18px; }
+  .stat + .stat { border-left: 1px solid var(--soft); padding-left: 18px; }
+  .v { font-family: "Noto Serif CJK SC", serif; font-size: 40px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; display: block; }
+  .l { font-size: 11px; color: var(--muted); letter-spacing: .12em; margin-top: 6px; display: block; }
+
+  .sec { margin-top: 52px; }
+  .shead { display: grid; grid-template-columns: 160px 1fr; align-items: start; }
+  .idx { font-family: "Noto Serif CJK SC", serif; font-size: 20px; color: var(--accent); font-variant-numeric: tabular-nums; }
+  .idx small { display: block; font-family: "Noto Sans CJK SC", sans-serif; font-size: 10px; letter-spacing: .16em; color: var(--muted); margin-top: 4px; }
+  .shead h2 { font-family: "Noto Serif CJK SC", serif; font-size: 30px; font-weight: 500; line-height: 1.25; }
+
+  .rows { margin-top: 24px; }
+  .row { display: grid; grid-template-columns: 160px 1fr; padding: 20px 0; border-top: 1px solid var(--soft); }
+  .meta { font-size: 12px; color: var(--muted); line-height: 1.9; font-variant-numeric: tabular-nums; }
+  .meta em { font-style: normal; color: var(--text); }
+  .ptitle { font-family: "Noto Serif CJK SC", serif; font-size: 23px; font-weight: 500; line-height: 1.3; }
+  .pdesc { font-size: 15px; color: var(--muted); margin-top: 6px; max-width: 36em; }
+  .nums { margin-top: 8px; display: flex; gap: 26px; font-size: 12px; color: var(--muted); }
+  .nums b { font-family: "Noto Serif CJK SC", serif; font-size: 17px; font-weight: 600; color: var(--text); margin-right: 5px; font-variant-numeric: tabular-nums; }
+
+  .foot { margin-top: 30px; border-top: 1px solid var(--strong); padding-top: 12px; display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); letter-spacing: .06em; }
+</style>
+
+<div class="cap"><b>方向 A · 编辑精修</b> LIGHT / 奶油暖阳</div>
+<div class="frame light">
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">Maris<span>MARIS</span></div>
+      <ul><li class="on">项目</li><li>成长</li><li>文章</li><li>关于</li></ul>
+    </div>
+    <div class="hero">
+      <div class="kick">MARIS · AI 应用开发工程师 · 杭州</div>
+      <h1>把大模型接进真实业务流程，让客服少熬一点夜。</h1>
+      <p class="bio">目前在电商客服场景做 AI 提效，关注检索、对话摘要与业务流程编排。</p>
+      <div class="social"><b>GitHub</b><b>邮箱</b><b>微信 maris</b></div>
+      <div class="stats">
+        <div class="stat"><span class="v">12</span><span class="l">篇文章</span></div>
+        <div class="stat"><span class="v">3</span><span class="l">个项目</span></div>
+        <div class="stat"><span class="v">3</span><span class="l">年工程经验</span></div>
+        <div class="stat"><span class="v">2026.12</span><span class="l">最近更新</span></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="shead">
+        <div class="idx">02<small>SELECTED WORK</small></div>
+        <h2>精选项目</h2>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="meta">2025<br><em>主要负责人</em><br>从 0 到 1</div>
+          <div>
+            <div class="ptitle">客服 AI 提效助手</div>
+            <div class="pdesc">基于大模型的电商客服对话摘要与情绪分析，日均处理 10w+ 会话。</div>
+            <div class="nums"><span><b>10w+</b>日均会话</span><span><b>-40%</b>摘要耗时</span></div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="meta">2025<br><em>独立开发</em><br>持续迭代</div>
+          <div>
+            <div class="ptitle">个人知识库</div>
+            <div class="pdesc">把 Markdown 笔记组织成可检索的语义图谱，支持自然语言问答。</div>
+            <div class="nums"><span><b>300+</b>收录笔记</span></div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="meta">2024<br><em>独立开发</em><br>已上线</div>
+          <div>
+            <div class="ptitle">检索效果评估台</div>
+            <div class="pdesc">面向 RAG 的离线评估与标注工具，固定每周回归。</div>
+            <div class="nums"><span><b>0.88</b>命中准确率</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>© 2026 Maris · 由 Jekyll 驱动</span><span>回到顶部 ↑</span></div>
+  </div>
+</div>
+
+<div class="cap"><b>方向 A · 编辑精修</b> DARK / 海盐天空</div>
+<div class="frame dark">
+  <div class="wrap">
+    <div class="nav">
+      <div class="brand">Maris<span>MARIS</span></div>
+      <ul><li class="on">项目</li><li>成长</li><li>文章</li><li>关于</li></ul>
+    </div>
+    <div class="hero">
+      <div class="kick">MARIS · AI 应用开发工程师 · 杭州</div>
+      <h1>把大模型接进真实业务流程，让客服少熬一点夜。</h1>
+      <p class="bio">目前在电商客服场景做 AI 提效，关注检索、对话摘要与业务流程编排。</p>
+      <div class="social"><b>GitHub</b><b>邮箱</b><b>微信 maris</b></div>
+      <div class="stats">
+        <div class="stat"><span class="v">12</span><span class="l">篇文章</span></div>
+        <div class="stat"><span class="v">3</span><span class="l">个项目</span></div>
+        <div class="stat"><span class="v">3</span><span class="l">年工程经验</span></div>
+        <div class="stat"><span class="v">2026.12</span><span class="l">最近更新</span></div>
+      </div>
+    </div>
+    <div class="sec">
+      <div class="shead">
+        <div class="idx">02<small>SELECTED WORK</small></div>
+        <h2>精选项目</h2>
+      </div>
+      <div class="rows">
+        <div class="row">
+          <div class="meta">2025<br><em>主要负责人</em><br>从 0 到 1</div>
+          <div>
+            <div class="ptitle">客服 AI 提效助手</div>
+            <div class="pdesc">基于大模型的电商客服对话摘要与情绪分析，日均处理 10w+ 会话。</div>
+            <div class="nums"><span><b>10w+</b>日均会话</span><span><b>-40%</b>摘要耗时</span></div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="meta">2025<br><em>独立开发</em><br>持续迭代</div>
+          <div>
+            <div class="ptitle">个人知识库</div>
+            <div class="pdesc">把 Markdown 笔记组织成可检索的语义图谱，支持自然语言问答。</div>
+            <div class="nums"><span><b>300+</b>收录笔记</span></div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="meta">2024<br><em>独立开发</em><br>已上线</div>
+          <div>
+            <div class="ptitle">检索效果评估台</div>
+            <div class="pdesc">面向 RAG 的离线评估与标注工具，固定每周回归。</div>
+            <div class="nums"><span><b>0.88</b>命中准确率</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot"><span>© 2026 Maris · 由 Jekyll 驱动</span><span>回到顶部 ↑</span></div>
+  </div>
+</div>
