@@ -24,6 +24,9 @@
   display: block;
   width: 100%;
   height: 100%;
+  // 在统计条（约 50% 视口高）之后淡出，避免场景压到全宽文字，也不会出现色块硬边
+  mask-image: linear-gradient(to bottom, #000 0 50%, transparent 63%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0 50%, transparent 63%);
 }
 
 // 只有 frost 才装载舞台容器（其他主题零成本）

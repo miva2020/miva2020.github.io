@@ -133,9 +133,4 @@
 }
 
 // ---- 统计条第四列是全宽文字里唯一可能与树重叠的地方 ----
-// 1300 以下水平留白不足，给该列铺一层底色兜底，保证文字永远不压在树与灯点上
-@media (max-width: 1299px) {
-  :root[data-theme="frost"] .stats .stat:last-child {
-    background: linear-gradient(to right, rgba(18, 33, 28, 0), var(--bg) 32%);
-  }
-}
+// 统计条是全宽文字：舞台在它下方淡出，文字永远落在纯底色上（见 winter-stage.scss 的 mask）
