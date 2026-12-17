@@ -4,10 +4,10 @@ _site/
 .jekyll-cache/
 .jekyll-metadata
 
-# Ruby / Bundler
+# Ruby / Bundler（Bundler 的 vendor/bundle，但 assets/vendor 里的自托管依赖要入库）
 Gemfile.lock
 .bundle/
-vendor/
+/vendor/bundle/
 
 # 编辑器
 .vscode/
