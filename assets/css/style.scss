@@ -8,7 +8,8 @@
 //   1. tokens     设计令牌（字号/间距/动效），无颜色
 //   2. theme-warm 浅色主题颜色变量
 //   3. theme-ocean 深色主题颜色变量
-//   4. main       基础排版与页面骨架
+//   4. theme-frost 冬季限定主题颜色变量
+//   5. main       基础排版与页面骨架
 //   5. cards      列表型内容组件
 //   6. prose      文章正文（仅文章页使用）
 // ============================================================
@@ -16,6 +17,7 @@
 @import "tokens";
 @import "theme-warm";
 @import "theme-ocean";
+@import "theme-frost";
 @import "main";
 @import "cards";
 @import "prose";

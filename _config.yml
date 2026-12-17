@@ -18,7 +18,7 @@ author:
   wechat: "#"
   email: "#"
 
-# ---- 默认主题：warm（奶油暖阳）/ ocean（海盐天空）----
+# ---- 默认主题：warm（奶油暖阳）/ ocean（海盐天空）/ frost（雪夜松林·冬季限定）----
 default_theme: warm
 
 # ---- 构建相关 ----

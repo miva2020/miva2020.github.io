@@ -1,0 +1,41 @@
+// ============================================================
+// _sass/theme-frost.scss — 雪夜松林（冬季限定深色主题）
+// 作用：定义 :root[data-theme="frost"] 下全部颜色 CSS 变量。
+// 视觉方向 A：墨绿底 + 米白正文 + 单一强调色哑光金 #C9A45C，细线代替阴影。
+// 说明：朱红 #C0473C 对墨绿底仅约 3.3:1，因此只用于非文字装饰与雪花光点
+//       （--spark-cool / --spark-warm / --selection-bg），不参与正文着色。
+// 被 assets/css/style.scss 通过 @import "theme-frost" 引入。
+// ============================================================
+
+:root[data-theme="frost"] {
+  color-scheme: dark;
+
+  --bg:              #12211C;                     // 页面底色 墨绿
+  --text:            #F3EBDC;                     // 主文字 米白（对比度约 14:1）
+  --text-muted:      #A6B5AC;                     // 次要文字 灰绿（约 7.8:1）
+  --accent:          #C9A45C;                     // 唯一强调色 哑光金（约 7.1:1）
+  --accent-contrast: #12211C;                     // 强调色上的文字（反色）
+  --accent-soft:     rgba(201, 164, 92, 0.12);    // 强调色浅底
+  --rule:            rgba(243, 235, 220, 0.16);   // 细线颜色
+  --nav-bg:          rgba(18, 33, 28, 0.86);      // 导航毛玻璃底色
+  --hover-bg:        rgba(243, 235, 220, 0.05);   // hover 极浅底
+  --theme-color:     #12211C;                     // 浏览器地址栏配色
+
+  // 代码块与语法高亮（松林色系）
+  --code-bg:         #15261F;
+  --code-border:     rgba(243, 235, 220, 0.16);
+  --hl-keyword:      #D8B87A;
+  --hl-string:       #9FBFA6;
+  --hl-comment:      #77897E;
+  --hl-number:       #C9A45C;
+  --hl-name:         #EADFCB;
+
+  // 图片：深色下轻微降亮
+  --img-dim:         0.9;
+  --selection-bg:    rgba(192, 71, 60, 0.30);
+
+  // ---- 以下仅雪效使用（assets/js/snow.js 读取）----
+  --snow:            rgba(255, 255, 255, 0.72);   // 雪点主色
+  --spark-cool:      #E3C07A;                     // 点击迸散 金
+  --spark-warm:      #C0473C;                     // 点击迸散 朱红
+}

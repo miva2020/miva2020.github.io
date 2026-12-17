@@ -25,7 +25,7 @@
       (function () {
         try {
           var t = localStorage.getItem("blog-theme");
-          if (t === "warm" || t === "ocean") {
+          if (t === "warm" || t === "ocean" || t === "frost") {
             document.documentElement.setAttribute("data-theme", t);
           }
         } catch (e) { /* 隐私模式禁用 localStorage 时静默忽略 */ }
