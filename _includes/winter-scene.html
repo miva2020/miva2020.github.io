@@ -1,0 +1,62 @@
+<!-- ============================================================
+     _includes/winter-scene.html — 冬季场景层（仅 frost 主题显示）
+     组成：三层景深的圣诞树（symbol + use 复用）、右上角驯鹿剪影。
+     说明：
+       1. 纯内联 SVG，无外部请求；树体用 currentColor 继承 --scene-tree，
+          灯点颜色写在 symbol 内（CSS 选择器无法穿透 <use> 的影子内容）。
+       2. 整层位于正文之下（z-index: 0），永远不遮挡文字。
+       3. 显示、动画、断点隐藏全部由 _sass/winter-scene.scss 控制。
+     ============================================================ -->
+<div class="winter-scene" aria-hidden="true">
+  <svg class="winter-scene__defs" width="0" height="0" focusable="false">
+    <defs>
+      <symbol id="winter-tree" viewBox="0 0 320 440">
+        <path d="M160 40 214 158H106Z"/>
+        <path d="M160 108 232 250H88Z"/>
+        <path d="M160 180 252 348H68Z"/>
+        <rect x="146" y="346" width="28" height="44" rx="5"/>
+        <circle cx="160" cy="74" r="4" fill="#D8B87A"/>
+        <circle cx="140" cy="104" r="3.5" fill="#D8B87A"/>
+        <circle cx="182" cy="112" r="3.5" fill="#D8B87A"/>
+        <circle cx="160" cy="138" r="4" fill="#C0473C"/>
+        <circle cx="120" cy="168" r="4" fill="#D8B87A"/>
+        <circle cx="196" cy="172" r="3.5" fill="#D8B87A"/>
+        <circle cx="160" cy="196" r="4.5" fill="#D8B87A"/>
+        <circle cx="102" cy="212" r="3.5" fill="#D8B87A"/>
+        <circle cx="216" cy="218" r="4" fill="#C0473C"/>
+        <circle cx="150" cy="236" r="3.5" fill="#D8B87A"/>
+        <circle cx="96" cy="262" r="4" fill="#D8B87A"/>
+        <circle cx="214" cy="266" r="3.5" fill="#D8B87A"/>
+        <circle cx="140" cy="286" r="4.5" fill="#D8B87A"/>
+        <circle cx="186" cy="300" r="3.5" fill="#C0473C"/>
+        <circle cx="86" cy="316" r="3.5" fill="#D8B87A"/>
+        <circle cx="236" cy="318" r="4" fill="#D8B87A"/>
+        <circle cx="160" cy="330" r="4" fill="#D8B87A"/>
+        <circle cx="120" cy="340" r="3" fill="#C0473C"/>
+      </symbol>
+
+      <symbol id="winter-deer" viewBox="0 0 140 72">
+        <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 46c4-10 16-15 32-15 14 0 25 5 30 13"/>
+          <path d="M30 46v18M40 47v17M70 47v17M80 45v19"/>
+          <path d="M84 44c3-11 5-18 10-21"/>
+          <path d="M94 23c3-3 7-3 10 0"/>
+          <path d="M96 20c-2-6-1-11 2-15M98 16c4-3 8-4 12-2M104 12l1-6"/>
+          <path d="M22 43c-5-1-8 2-8 6"/>
+          <path d="M104 24l3 3" />
+        </g>
+        <path d="M96 31c4 3 9 3 13 0" fill="none" stroke="#C0473C" stroke-width="3" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="winter-scene__tree">
+    <svg class="tree tree--far" viewBox="0 0 320 440"><use href="#winter-tree"/></svg>
+    <svg class="tree tree--mid" viewBox="0 0 320 440"><use href="#winter-tree"/></svg>
+    <svg class="tree tree--near" viewBox="0 0 320 440"><use href="#winter-tree"/></svg>
+  </div>
+
+  <div class="winter-scene__deer">
+    <svg viewBox="0 0 140 72"><use href="#winter-deer"/></svg>
+  </div>
+</div>

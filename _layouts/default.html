@@ -35,7 +35,9 @@
     {% seo %}
   </head>
   <body>
-    <!-- 雪效画布：仅 frost 主题由 assets/js/snow.js 绘制，CSS 里 pointer-events: none -->
+    {% include winter-scene.html %}
+
+    <!-- 雪效画布：仅 frost 主题由 assets/js/winter.js 绘制，CSS 里 pointer-events: none -->
     <canvas class="snow-canvas" aria-hidden="true"></canvas>
 
     {% include header.html %}

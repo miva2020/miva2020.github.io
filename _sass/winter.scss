@@ -1,10 +1,11 @@
 // ============================================================
-// _sass/winter.scss — 雪效画布
-// 作用：固定定位的透明画布层，本身不绘制任何像素，内容全部由
-//       assets/js/snow.js 在 frost 主题下绘制。
-// 层级：内容之上、sticky 导航（z-index: 100）之下；pointer-events: none
-//       保证不拦截点击与文字选择。
-// 引入位置：assets/css/style.scss 最后一个 @import（晚于 main）。
+// _sass/winter.scss — 雪效画布与分层
+// 作用：
+//   1. 固定定位的透明画布层，本身不绘制任何像素，内容全部由
+//      assets/js/winter.js 在 frost 主题下绘制。
+//   2. 给出三层顺序：场景层（z-index 0）→ 正文（z-index 1）→ 画布（z-index 2）。
+// 说明：画布 pointer-events: none，不拦截点击与文字选择；导航仍是 100。
+// 引入位置：assets/css/style.scss（晚于 main，早于 winter-scene）。
 // ============================================================
 
 .snow-canvas {
@@ -13,8 +14,15 @@
   display: block;
   width: 100%;
   height: 100%;
-  z-index: 1;
+  z-index: 2;
   pointer-events: none;
+}
+
+// 正文与页脚显式提层，保证永远压在场景层之上
+main,
+.site-footer {
+  position: relative;
+  z-index: 1;
 }
 
 // 系统要求减少动态：直接隐藏（JS 侧同样拒绝启动，这里是双保险）

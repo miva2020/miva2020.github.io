@@ -1,0 +1,120 @@
+// ============================================================
+// _sass/winter-scene.scss — 冬季场景层（圣诞树 + 驯鹿）
+// 作用：只负责背景装饰，不参与版式；整层位于正文之下。
+// 显示条件：:root[data-theme="frost"]，其余主题 display: none，零渲染成本。
+// 层级：z-index 0；正文在 winter.scss 里被提到 z-index 1。
+// 断点：<1200px 隐藏树，<900px 隐藏驯鹿。
+// 动效：只有 transform / opacity，reduce-motion 时全部静态。
+// ============================================================
+
+.winter-scene {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 100vh;
+  display: none;
+  overflow: hidden;
+  z-index: 0;
+  pointer-events: none;
+}
+
+:root[data-theme="frost"] .winter-scene { display: block; }
+
+.winter-scene__defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+// ---- 圣诞树：三层同形错位，靠缩放 / 模糊 / 透明度做出景深 ----
+.winter-scene__tree {
+  position: absolute;
+  right: max(2vw, 12px);
+  bottom: 4vh;
+  width: 320px;
+  height: 440px;
+  color: var(--scene-tree);
+  opacity: var(--scene-opacity, 0.22);
+  mask-image: linear-gradient(to left, #000 42%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to left, #000 42%, transparent 100%);
+  animation: winter-tree-breathe 7s var(--ease-out) infinite;
+}
+
+.winter-scene__tree .tree {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  transform-origin: 50% 100%;
+}
+
+.tree--far {
+  transform: scale(0.78);
+  filter: blur(1.5px);
+  opacity: 0.45;
+}
+
+.tree--mid {
+  transform: scale(1);
+  filter: blur(0.6px);
+  opacity: 0.7;
+}
+
+.tree--near {
+  transform: scale(1.24);
+}
+
+// ---- 驯鹿：首屏右上角，漂浮 + 呼吸 ----
+.winter-scene__deer {
+  position: absolute;
+  top: 92px;
+  right: max(6vw, 24px);
+  width: 140px;
+  color: var(--deer-ink);
+  opacity: 0.32;
+  animation: winter-deer-float 9s var(--ease-out) infinite,
+             winter-deer-breathe 4s var(--ease-out) infinite;
+}
+
+.winter-scene__deer svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@keyframes winter-tree-breathe {
+  0%, 100% { opacity: calc(var(--scene-opacity, 0.22) * 0.86); }
+  50%      { opacity: var(--scene-opacity, 0.22); }
+}
+
+@keyframes winter-deer-float {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  50%      { transform: translate3d(-4px, -6px, 0); }
+}
+
+@keyframes winter-deer-breathe {
+  0%, 100% { opacity: 0.26; }
+  50%      { opacity: 0.36; }
+}
+
+// ---- 断点：先收树，再收驯鹿 ----
+@media (max-width: 1199px) {
+  .winter-scene__tree { display: none; }
+}
+
+@media (max-width: 899px) {
+  .winter-scene__deer { display: none; }
+}
+
+// ---- 减少动态：保留静态装饰，关掉所有动画 ----
+@media (prefers-reduced-motion: reduce) {
+  .winter-scene__tree,
+  .winter-scene__deer {
+    animation: none;
+  }
+
+  .winter-scene__deer { opacity: 0.3; }
+}

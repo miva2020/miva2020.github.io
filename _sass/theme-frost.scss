@@ -38,6 +38,19 @@
   --snow:            rgba(255, 255, 255, 0.72);   // 雪点主色
   --spark-cool:      #E3C07A;                     // 点击迸散 金
   --spark-warm:      #C0473C;                     // 点击迸散 朱红
+
+  // ---- 场景层（_sass/winter-scene.scss）----
+  --scene-tree:      #1B3A2E;                     // 圣诞树主体
+  --scene-light:     #D8B87A;                     // 灯串金
+  --scene-opacity:   0.22;                        // 整层不透明度上限（一键调淡）
+  --deer-ink:        #D8B87A;                     // 驯鹿描边
+
+  // ---- 指针轨迹与静止烟花（assets/js/winter.js 读取）----
+  --trail:           #E3C07A;                     // 光带
+  --dust:            rgba(227, 192, 122, 0.75);   // 星尘
+  --fire-a:          #E3C07A;                     // 烟花 金
+  --fire-b:          #C0473C;                     // 烟花 朱红
+  --fire-c:          #F3EBDC;                     // 烟花 米白
 }
 
 // ------------------------------------------------------------
