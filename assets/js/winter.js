@@ -24,7 +24,7 @@
   var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   // 交互状态：指针归一化坐标（-1..1，缓动跟随）与短命光点
-  var pointer = { x: 0, y: 0, tx: 0, ty: 0, visible: false, movedAt: 0, lastX: 0, lastY: 0 };
+  var pointer = { x: 0, y: 0, tx: 0, ty: 0, visible: false, movedAt: 0, lastX: 0, lastY: 0, rawX: 0, rawY: 0 };
   var sparks = [];
   var sparkCool = "#E3C07A";
   var sparkWarm = "#C0473C";
@@ -47,6 +47,19 @@
   var DUST_MAX = 30;       // 星尘并存上限
   var DUST_LIFE = 600;     // 星尘寿命（ms）
   var dustFlip = false;
+
+  // 静止烟花
+  var fire = [];
+  var fireA = "#E3C07A";
+  var fireB = "#C0473C";
+  var fireC = "#F3EBDC";
+  var IDLE_MS = 900;       // 静止多久后开始
+  var PERIOD_MS = 2600;    // 两轮之间间隔
+  var FIRE_BURST = 20;     // 每轮粒子数
+  var FIRE_MAX = 120;      // 同屏上限
+  var FIRE_LIFE = 900;     // 单粒寿命
+  var MAX_ROUNDS = 3;      // 连续轮数上限
+  var idle = { rounds: 0, nextAt: 0 };
 
   // 密度：桌面 64 / 平板 36 / 手机 20（硬上限 72）
   var COUNT = { desktop: 64, tablet: 36, mobile: 20 };
@@ -79,10 +92,16 @@
     var warm = cs.getPropertyValue("--spark-warm").trim();
     var tr = cs.getPropertyValue("--trail").trim();
     var du = cs.getPropertyValue("--dust").trim();
+    var fa = cs.getPropertyValue("--fire-a").trim();
+    var fb = cs.getPropertyValue("--fire-b").trim();
+    var fc = cs.getPropertyValue("--fire-c").trim();
     if (cool) { sparkCool = cool; goldColor = cool; }
     if (warm) sparkWarm = warm;
     if (tr) trailColor = tr;
     if (du) dustColor = du;
+    if (fa) fireA = fa;
+    if (fb) fireB = fb;
+    if (fc) fireC = fc;
   }
 
   // 指针移动：更新视差目标；按距离与时间双阈值记一个光带点，并撒星尘
@@ -91,9 +110,14 @@
     pointer.visible = true;
     pointer.tx = (e.clientX / W) * 2 - 1;
     pointer.ty = (e.clientY / H) * 2 - 1;
+    pointer.rawX = e.clientX;
+    pointer.rawY = e.clientY;
 
     var now = performance.now();
     pointer.movedAt = now;
+    // 一有移动就重置静止烟花的轮数
+    idle.rounds = 0;
+    idle.nextAt = 0;
 
     var dx = e.clientX - pointer.lastX;
     var dy = e.clientY - pointer.lastY;
@@ -127,13 +151,6 @@
     trail.length = 0;
   }
 
-  // 指针移动只记录目标坐标，实际偏移在 rAF 里消费，不做任何布局读写
-  function onPointerMove(e) {
-    if (!W || !H) return;
-    pointer.tx = (e.clientX / W) * 2 - 1;
-    pointer.ty = (e.clientY / H) * 2 - 1;
-  }
-
   // 点击：以点击位置为圆心迸散一次，超过并存上限则不再新增
   function onClick(e) {
     for (var i = 0; i < BURST; i++) {
@@ -148,6 +165,24 @@
         r: rand(0.6, 1.6),
         life: SPARK_LIFE,
         color: i % 3 === 0 ? sparkWarm : sparkCool
+      });
+    }
+  }
+
+  // 静止烟花：三色混合，径向初速 + 轻微重力
+  function launch(x, y) {
+    for (var i = 0; i < FIRE_BURST; i++) {
+      if (fire.length >= FIRE_MAX) break;
+      var angle = (Math.PI * 2 * i) / FIRE_BURST + rand(-0.12, 0.12);
+      var speed = rand(1.6, 4.2);
+      fire.push({
+        x: x,
+        y: y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        r: rand(0.8, 1.8),
+        life: FIRE_LIFE,
+        color: i % 4 === 0 ? fireB : i % 5 === 0 ? fireC : fireA
       });
     }
   }
@@ -293,6 +328,39 @@
       ctx.fill();
     }
 
+    // ---- 静止烟花：指针停 900ms 后开一轮，每 2.6s 一轮，最多连续 3 轮 ----
+    if (pointer.visible && idle.rounds < MAX_ROUNDS && t - pointer.movedAt > IDLE_MS) {
+      if (!idle.nextAt) idle.nextAt = t;
+      if (t >= idle.nextAt) {
+        launch(pointer.rawX, pointer.rawY - 40);
+        idle.rounds++;
+        idle.nextAt = t + PERIOD_MS;
+      }
+    }
+
+    if (fire.length) {
+      ctx.globalCompositeOperation = "lighter";
+      for (var f = fire.length - 1; f >= 0; f--) {
+        var w = fire[f];
+        w.life -= dt;
+        if (w.life <= 0) {
+          fire.splice(f, 1);
+          continue;
+        }
+        w.x += w.vx * (dt / 16);
+        w.y += w.vy * (dt / 16);
+        w.vx *= 0.985;
+        w.vy = w.vy * 0.985 + 0.02;
+        ctx.globalAlpha = (w.life / FIRE_LIFE) * 0.85;
+        ctx.fillStyle = w.color;
+        ctx.beginPath();
+        ctx.arc(w.x, w.y, w.r, 0, 6.2832);
+        ctx.fill();
+      }
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = 1;
+    }
+
     rafId = window.requestAnimationFrame(frame);
   }
 
@@ -314,6 +382,9 @@
     sparks.length = 0;
     trail.length = 0;
     dust.length = 0;
+    fire.length = 0;
+    idle.rounds = 0;
+    idle.nextAt = 0;
     // 切换主题时清一次，避免 300ms 颜色过渡里残留上一主题的雪点
     ctx.clearRect(0, 0, W, H);
   }
