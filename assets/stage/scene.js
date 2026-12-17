@@ -1,12 +1,15 @@
 // ============================================================================
 // assets/stage/scene.js — 舞台场景装配与渲染循环
-// 职责：创建渲染器 / 相机 / 场景，装配树体，处理尺寸与可见性，
-//       首帧渲染后把 <html data-stage="on">，失败则交给 boot 回落 SVG 场景。
-// 说明：本步只有树体骨架；星系盘、星场、流星在后续步骤接入，后处理在第 4 步。
+// 职责：创建渲染器 / 相机 / 场景，装配树体、星系盘、星场与流星，
+//       处理尺寸与可见性，首帧渲染后把 <html data-stage="on">，
+//       失败则交给 boot 回落 SVG 场景。
+// 说明：后处理在第 4 步接入，交互在第 5 步接入。
 // ============================================================================
 
 import { THREE } from "../vendor/three-stage.r171.min.js";
 import { createTree } from "./tree.js";
+import { createGalaxy } from "./galaxy.js";
+import { createSky } from "./sky.js";
 import { createPost } from "./post.js";
 import { getProfile } from "./quality.js";
 
@@ -35,10 +38,18 @@ export function start(canvas, qualityName) {
   camera.position.set(0, 2.1, 14.2);
   camera.lookAt(0, 1.95, 0);
 
-  const tree = createTree(profile, Math.min(window.devicePixelRatio || 1, profile.dpr));
+  const dpr = Math.min(window.devicePixelRatio || 1, profile.dpr);
+
+  const tree = createTree(profile, dpr);
   tree.group.position.set(3.32, 0, 0);
   tree.group.scale.setScalar(0.83);
   scene.add(tree.group);
+
+  const galaxy = createGalaxy(profile, dpr);
+  scene.add(galaxy.group);
+
+  const sky = createSky(profile, dpr);
+  scene.add(sky.group);
 
   let starSprite = null;
   tree.group.traverse(function (o) { if (o.isSprite) starSprite = o; });
@@ -54,12 +65,12 @@ export function start(canvas, qualityName) {
   function size() {
     const w = canvas.clientWidth || window.innerWidth;
     const h = canvas.clientHeight || window.innerHeight;
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, profile.dpr));
+    const ratio = Math.min(window.devicePixelRatio || 1, profile.dpr);
+    renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    const dpr = Math.min(window.devicePixelRatio || 1, profile.dpr);
-    post.setSize(Math.round(w * dpr), Math.round(h * dpr));
+    post.setSize(Math.round(w * ratio), Math.round(h * ratio));
   }
 
   // 树顶星投影到屏幕 UV，供体积光使用
@@ -72,6 +83,8 @@ export function start(canvas, qualityName) {
 
   function firstFrame() {
     tree.update(0);
+    galaxy.update(0);
+    sky.update(0);
     updateStarUv();
     post.render(starUv, 0);
     document.documentElement.setAttribute("data-stage", "on");
@@ -82,6 +95,8 @@ export function start(canvas, qualityName) {
     const dt = clock.getDelta();
     elapsed += dt;
     tree.update(elapsed);
+    galaxy.update(elapsed);
+    sky.update(elapsed);
     updateStarUv();
     post.render(starUv, 0);
     rafId = window.requestAnimationFrame(frame);
@@ -147,7 +162,7 @@ export function start(canvas, qualityName) {
     document.removeEventListener("visibilitychange", onVisibility);
     window.removeEventListener("resize", onResize);
     if (io) io.disconnect();
-    tree.group.traverse(function (o) {
+    scene.traverse(function (o) {
       if (o.geometry) o.geometry.dispose();
       if (o.material) {
         if (o.material.map) o.material.map.dispose();

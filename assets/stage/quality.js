@@ -9,6 +9,9 @@ const PROFILES = {
     dpr: 2,
     ribbon: 90000,      // 螺旋光带点数（三条合计）
     dust: 120000,        // 锥体金尘
+    galaxy: 60000,       // 星系盘（同心环 + 双旋臂 + 弥散）
+    stars: 2600,         // 背景星场
+    meteors: 3,          // 流星并发数
     starSize: 1,
     rotate: 0.045       // 整体自转角速度（rad/s）
   },
@@ -16,6 +19,9 @@ const PROFILES = {
     dpr: 1.75,
     ribbon: 36000,
     dust: 48000,
+    galaxy: 24000,
+    stars: 1200,
+    meteors: 2,
     starSize: 0.8,
     rotate: 0.04
   },
@@ -23,6 +29,9 @@ const PROFILES = {
     dpr: 1.5,
     ribbon: 12000,
     dust: 16000,
+    galaxy: 8000,
+    stars: 600,
+    meteors: 1,
     starSize: 0.6,
     rotate: 0.03
   }
