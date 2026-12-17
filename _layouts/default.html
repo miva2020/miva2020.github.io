@@ -35,6 +35,9 @@
     {% seo %}
   </head>
   <body>
+    <!-- 雪效画布：仅 frost 主题由 assets/js/snow.js 绘制，CSS 里 pointer-events: none -->
+    <canvas class="snow-canvas" aria-hidden="true"></canvas>
+
     {% include header.html %}
 
     <main id="main">
@@ -44,6 +47,7 @@
     {% include footer.html %}
 
     <script src="{{ '/assets/js/theme-switcher.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/snow.js' | relative_url }}" defer></script>
     <script src="{{ '/assets/js/daily-quote.js' | relative_url }}" defer></script>
   </body>
 </html>

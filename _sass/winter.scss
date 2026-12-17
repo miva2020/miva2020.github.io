@@ -1,0 +1,23 @@
+// ============================================================
+// _sass/winter.scss — 雪效画布
+// 作用：固定定位的透明画布层，本身不绘制任何像素，内容全部由
+//       assets/js/snow.js 在 frost 主题下绘制。
+// 层级：内容之上、sticky 导航（z-index: 100）之下；pointer-events: none
+//       保证不拦截点击与文字选择。
+// 引入位置：assets/css/style.scss 最后一个 @import（晚于 main）。
+// ============================================================
+
+.snow-canvas {
+  position: fixed;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+// 系统要求减少动态：直接隐藏（JS 侧同样拒绝启动，这里是双保险）
+@media (prefers-reduced-motion: reduce) {
+  .snow-canvas { display: none; }
+}
