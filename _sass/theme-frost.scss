@@ -26,7 +26,7 @@
   --code-border:     rgba(243, 235, 220, 0.16);
   --hl-keyword:      #D8B87A;
   --hl-string:       #9FBFA6;
-  --hl-comment:      #77897E;
+  --hl-comment:      #86988C;
   --hl-number:       #C9A45C;
   --hl-name:         #EADFCB;
 
@@ -38,4 +38,31 @@
   --snow:            rgba(255, 255, 255, 0.72);   // 雪点主色
   --spark-cool:      #E3C07A;                     // 点击迸散 金
   --spark-warm:      #C0473C;                     // 点击迸散 朱红
+}
+
+// ------------------------------------------------------------
+// 冬季氛围装饰：三条规则全部限定在 frost，warm / ocean 完全不受影响。
+// 只改颜色与一条 1px 线，不动版式；朱红仅作非文字装饰（对比度约 3.3:1）。
+// ------------------------------------------------------------
+
+// 1. 首屏顶部极淡冷光，随页面滚动自然离开，不做 fixed 以免移动端反复重绘
+:root[data-theme="frost"] body {
+  background-image: radial-gradient(
+    120% 80% at 50% -10%,
+    rgba(201, 164, 92, 0.07),
+    transparent 60%
+  );
+  background-repeat: no-repeat;
+}
+
+// 2. 导航下边线偏金，比通用细线多一点节日提示
+:root[data-theme="frost"] .site-nav {
+  border-bottom-color: rgba(201, 164, 92, 0.28);
+}
+
+// 3. 页脚短句左侧 1px 朱红短横（装饰，不承载文字对比度）
+:root[data-theme="frost"] .footer-quote-text {
+  display: inline-block;
+  padding-left: var(--space-2);
+  border-left: 1px solid rgba(192, 71, 60, 0.7);
 }
