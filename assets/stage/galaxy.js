@@ -20,12 +20,30 @@ const VERT = `
   attribute vec3 aColor;
   uniform float uTime;
   uniform float uPixelRatio;
+  uniform vec3 uPointer;
+  uniform float uPointerStrength;
+  uniform float uPointerRadius;
   varying vec3 vColor;
   varying float vAlpha;
+
+  // 与树共用同一套指针力场，盘面靠近光标时会被推开
+  vec3 pointerOffset(vec3 wp) {
+    if (uPointerStrength <= 0.001) return vec3(0.0);
+    vec3 d = wp - uPointer;
+    float dist = length(d);
+    float fall = 1.0 - smoothstep(0.0, uPointerRadius, dist);
+    if (fall <= 0.001) return vec3(0.0);
+    vec3 n = d / max(dist, 1e-4);
+    vec3 tang = normalize(vec3(-n.z, 0.0, n.x) + vec3(1e-4));
+    return (n * 0.55 + tang * 0.40) * fall * uPointerStrength;
+  }
+
   void main() {
     float ang = aAngle + uTime * aSpeed;
     vec3 p = vec3(cos(ang) * aRadius, 0.0, sin(ang) * aRadius);
-    vec4 mv = modelViewMatrix * vec4(p, 1.0);
+    vec3 wp = (modelMatrix * vec4(p, 1.0)).xyz;
+    wp += pointerOffset(wp);
+    vec4 mv = viewMatrix * vec4(wp, 1.0);
     gl_Position = projectionMatrix * mv;
     gl_PointSize = aSize * uPixelRatio * (24.0 / max(0.001, -mv.z));
     vColor = aColor;
@@ -69,7 +87,7 @@ function ringColor(rf, out) {
   return out.copy(WARM).lerp(GOLD, Math.min(1, rf * 1.4)).lerp(COLD, Math.max(0, rf - 0.45) * 1.5);
 }
 
-export function createGalaxy(profile, pixelRatio) {
+export function createGalaxy(profile, pixelRatio, pointerU) {
   const total = profile.galaxy;
   // 环 / 旋臂 / 弥散 的配额
   const ringCount = Math.floor(total * 0.34);
@@ -92,7 +110,7 @@ export function createGalaxy(profile, pixelRatio) {
   for (let idx = 0; idx < RINGS.length; idx++) {
     const baseR = RINGS[idx];
     const rf = baseR / MAX_R;
-    const band = 0.08 + r() * 0.22;
+    const band = 0.14 + r() * 0.28;
     // 每个环随机断成几段，避免“完美同心圆”的机械感
     const gaps = 2 + Math.floor(r() * 3);
     for (let j = 0; j < perRing && i < total; j++, i++) {
@@ -103,7 +121,7 @@ export function createGalaxy(profile, pixelRatio) {
       angle[i] = a;
       speed[i] = -0.085 / (0.55 + radius[i] * 0.22);
       size[i] = 0.9 + r() * 1.5;
-      alpha[i] = (0.20 + r() * 0.34) * gapTerm * (0.7 + rf * 0.6);
+      alpha[i] = (0.15 + r() * 0.26) * gapTerm * (0.7 + rf * 0.6);
       ringColor(rf, c).multiplyScalar(1.0 + r() * 0.35);
       color[i * 3] = c.r;
       color[i * 3 + 1] = c.g;
@@ -137,7 +155,7 @@ export function createGalaxy(profile, pixelRatio) {
     angle[i] = r() * Math.PI * 2;
     speed[i] = -0.085 / (0.55 + rr * 0.22);
     size[i] = 1.2 + r() * 2.4;
-    alpha[i] = 0.07 + r() * 0.16;
+    alpha[i] = 0.10 + r() * 0.20;
     ringColor(rr / MAX_R, c).multiplyScalar(0.7 + r() * 0.5);
     color[i * 3] = c.r;
     color[i * 3 + 1] = c.g;
@@ -145,6 +163,8 @@ export function createGalaxy(profile, pixelRatio) {
   }
 
   const geo = new THREE.BufferGeometry();
+  // Three 需要 position 属性才会提交 draw call（坐标由着色器按半径/角度算出）
+  geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(total * 3), 3));
   geo.setAttribute("aRadius", new THREE.BufferAttribute(radius, 1));
   geo.setAttribute("aAngle", new THREE.BufferAttribute(angle, 1));
   geo.setAttribute("aSpeed", new THREE.BufferAttribute(speed, 1));
@@ -153,10 +173,10 @@ export function createGalaxy(profile, pixelRatio) {
   geo.setAttribute("aColor", new THREE.BufferAttribute(color, 3));
 
   const mat = new THREE.ShaderMaterial({
-    uniforms: {
+    uniforms: Object.assign({
       uTime: { value: 0 },
       uPixelRatio: { value: pixelRatio }
-    },
+    }, pointerU),
     vertexShader: VERT,
     fragmentShader: FRAG,
     transparent: true,

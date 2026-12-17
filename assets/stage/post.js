@@ -118,22 +118,21 @@ const FINAL_FRAG = `
   void main() {
     vec3 base = texture2D(tScene, vUv).rgb;
 
-    // 景深：按 CoC 半径做 8 抽样的圆盘模糊
+    // 景深：12 点黄金角螺旋圆盘采样（环形采样会把孤立亮点糊成一圈鬼影）
     float dist = linearDepth(vUv);
     float focus = 14.2;
     float coc = clamp((abs(dist - focus) / focus) * uDof, 0.0, 1.0);
     if (coc > 0.012) {
-      vec2 r = uTexel * (1.0 + coc * 7.0);
+      float r = (1.0 + coc * 7.0);
       vec3 acc = base;
-      acc += texture2D(tScene, vUv + vec2( 1.0,  0.0) * r).rgb;
-      acc += texture2D(tScene, vUv + vec2(-1.0,  0.0) * r).rgb;
-      acc += texture2D(tScene, vUv + vec2( 0.0,  1.0) * r).rgb;
-      acc += texture2D(tScene, vUv + vec2( 0.0, -1.0) * r).rgb;
-      acc += texture2D(tScene, vUv + vec2( 0.7,  0.7) * r).rgb;
-      acc += texture2D(tScene, vUv + vec2(-0.7,  0.7) * r).rgb;
-      acc += texture2D(tScene, vUv + vec2( 0.7, -0.7) * r).rgb;
-      acc += texture2D(tScene, vUv + vec2(-0.7, -0.7) * r).rgb;
-      base = acc / 9.0;
+      for (int i = 0; i < 12; i++) {
+        float fi = float(i);
+        float ang = fi * 2.39996323;
+        float rad = sqrt((fi + 0.5) / 12.0) * r;
+        vec2 o = vec2(cos(ang), sin(ang)) * uTexel * rad;
+        acc += texture2D(tScene, vUv + o).rgb;
+      }
+      base = acc / 13.0;
     }
 
     vec3 bloom = texture2D(tBloomA, vUv).rgb * 0.55 + texture2D(tBloomB, vUv).rgb * 0.45;

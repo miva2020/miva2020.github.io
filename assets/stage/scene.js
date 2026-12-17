@@ -3,13 +3,14 @@
 // 职责：创建渲染器 / 相机 / 场景，装配树体、星系盘、星场与流星，
 //       处理尺寸与可见性，首帧渲染后把 <html data-stage="on">，
 //       失败则交给 boot 回落 SVG 场景。
-// 说明：后处理在第 4 步接入，交互在第 5 步接入。
+// 说明：后处理见 post.js，指针力场 / 点击迸散 / 静止烟花见 interact.js。
 // ============================================================================
 
 import { THREE } from "../vendor/three-stage.r171.min.js";
 import { createTree } from "./tree.js";
 import { createGalaxy } from "./galaxy.js";
 import { createSky } from "./sky.js";
+import { createInteraction } from "./interact.js";
 import { createPost } from "./post.js";
 import { getProfile } from "./quality.js";
 
@@ -40,16 +41,33 @@ export function start(canvas, qualityName) {
 
   const dpr = Math.min(window.devicePixelRatio || 1, profile.dpr);
 
-  const tree = createTree(profile, dpr);
+  // 三个材质共用同一组指针 uniform，交互模块只改这里
+  const pointerU = {
+    uPointer: { value: new THREE.Vector3(0, 2.6, 0) },
+    uPointerStrength: { value: 0 },
+    uPointerRadius: { value: 2.7 }
+  };
+
+  const tree = createTree(profile, dpr, pointerU);
   tree.group.position.set(3.32, 0, 0);
   tree.group.scale.setScalar(0.83);
   scene.add(tree.group);
 
-  const galaxy = createGalaxy(profile, dpr);
+  const galaxy = createGalaxy(profile, dpr, pointerU);
   scene.add(galaxy.group);
 
   const sky = createSky(profile, dpr);
   scene.add(sky.group);
+
+  const interaction = createInteraction({
+    canvas: canvas,
+    camera: camera,
+    pointerU: pointerU,
+    profile: profile,
+    reduced: reduced,
+    pixelRatio: dpr
+  });
+  scene.add(interaction.group);
 
   let starSprite = null;
   tree.group.traverse(function (o) { if (o.isSprite) starSprite = o; });
@@ -85,6 +103,7 @@ export function start(canvas, qualityName) {
     tree.update(0);
     galaxy.update(0);
     sky.update(0);
+    interaction.update(0, 0);
     updateStarUv();
     post.render(starUv, 0);
     document.documentElement.setAttribute("data-stage", "on");
@@ -97,6 +116,7 @@ export function start(canvas, qualityName) {
     tree.update(elapsed);
     galaxy.update(elapsed);
     sky.update(elapsed);
+    interaction.update(elapsed, dt);
     updateStarUv();
     post.render(starUv, 0);
     rafId = window.requestAnimationFrame(frame);
@@ -169,6 +189,7 @@ export function start(canvas, qualityName) {
         o.material.dispose();
       }
     });
+    interaction.dispose();
     post.dispose();
     renderer.dispose();
   }

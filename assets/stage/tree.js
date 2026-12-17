@@ -39,10 +39,28 @@ const VERT = `
   attribute vec3 aColor;
   uniform float uPixelRatio;
   uniform float uScale;
+  uniform vec3 uPointer;
+  uniform float uPointerStrength;
+  uniform float uPointerRadius;
   varying vec3 vColor;
   varying float vAlpha;
+
+  // 指针力场：靠近光标的粒子被推开并带一点切向旋流
+  vec3 pointerOffset(vec3 wp) {
+    if (uPointerStrength <= 0.001) return vec3(0.0);
+    vec3 d = wp - uPointer;
+    float dist = length(d);
+    float fall = 1.0 - smoothstep(0.0, uPointerRadius, dist);
+    if (fall <= 0.001) return vec3(0.0);
+    vec3 n = d / max(dist, 1e-4);
+    vec3 tang = normalize(vec3(-n.z, 0.0, n.x) + vec3(1e-4));
+    return (n * 0.55 + tang * 0.40) * fall * uPointerStrength;
+  }
+
   void main() {
-    vec4 mv = modelViewMatrix * vec4(position, 1.0);
+    vec3 wp = (modelMatrix * vec4(position, 1.0)).xyz;
+    wp += pointerOffset(wp);
+    vec4 mv = viewMatrix * vec4(wp, 1.0);
     gl_Position = projectionMatrix * mv;
     gl_PointSize = aSize * uPixelRatio * uScale * (22.0 / max(0.001, -mv.z));
     vColor = aColor;
@@ -63,12 +81,12 @@ const FRAG = `
   }
 `;
 
-function pointMaterial(pixelRatio) {
+function pointMaterial(pixelRatio, pointerU) {
   return new THREE.ShaderMaterial({
-    uniforms: {
+    uniforms: Object.assign({
       uPixelRatio: { value: pixelRatio },
       uScale: { value: 1 }
-    },
+    }, pointerU),
     vertexShader: VERT,
     fragmentShader: FRAG,
     transparent: true,
@@ -94,7 +112,7 @@ function radiusAt(t) {
 }
 
 // ---- 螺旋光带 ----
-function buildRibbons(count, pixelRatio) {
+function buildRibbons(count, pixelRatio, pointerU) {
   const strands = [
     { share: 0.5, width: 0.115, phase: 0.0, turns: TURNS, radius: 1.0, size: 1.0 },
     { share: 0.25, width: 0.062, phase: 2.15, turns: TURNS + 0.6, radius: 0.94, size: 0.85 },
@@ -144,13 +162,13 @@ function buildRibbons(count, pixelRatio) {
   geo.setAttribute("aAlpha", new THREE.BufferAttribute(alpha.slice(0, base + 1), 1));
   geo.setAttribute("aColor", new THREE.BufferAttribute(color.slice(0, (base + 1) * 3), 3));
 
-  const points = new THREE.Points(geo, pointMaterial(pixelRatio));
+  const points = new THREE.Points(geo, pointMaterial(pixelRatio, pointerU));
   points.frustumCulled = false;
   return points;
 }
 
 // ---- 锥体体积金尘 ----
-function buildDust(count, pixelRatio) {
+function buildDust(count, pixelRatio, pointerU) {
   const pos = new Float32Array(count * 3);
   const size = new Float32Array(count);
   const alpha = new Float32Array(count);
@@ -182,7 +200,7 @@ function buildDust(count, pixelRatio) {
   geo.setAttribute("aAlpha", new THREE.BufferAttribute(alpha, 1));
   geo.setAttribute("aColor", new THREE.BufferAttribute(color, 3));
 
-  const points = new THREE.Points(geo, pointMaterial(pixelRatio));
+  const points = new THREE.Points(geo, pointMaterial(pixelRatio, pointerU));
   points.frustumCulled = false;
   return points;
 }
@@ -231,11 +249,11 @@ function starTexture() {
   return tex;
 }
 
-export function createTree(profile, pixelRatio) {
+export function createTree(profile, pixelRatio, pointerU) {
   const group = new THREE.Group();
 
-  const ribbons = buildRibbons(profile.ribbon, pixelRatio);
-  const dust = buildDust(profile.dust, pixelRatio);
+  const ribbons = buildRibbons(profile.ribbon, pixelRatio, pointerU);
+  const dust = buildDust(profile.dust, pixelRatio, pointerU);
   group.add(ribbons, dust);
 
   const star = new THREE.Sprite(
