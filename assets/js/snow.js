@@ -22,6 +22,17 @@
   var resizeTimer = 0;
   var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
+  // 交互状态：指针归一化坐标（-1..1，缓动跟随）与短命光点
+  var pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+  var sparks = [];
+  var sparkCool = "#E3C07A";
+  var sparkWarm = "#C0473C";
+  var lastT = 0;
+  var BURST = 14;          // 单次点击光点数
+  var BURST_MAX = 40;      // 同屏光点并存上限
+  var SPARK_LIFE = 600;    // 光点寿命（ms）
+  var PARALLAX = 20;       // 最近一层雪点的最大视差位移（px）
+
   // 密度：桌面 48 / 平板 28 / 手机 16（硬上限 60）
   var COUNT = { desktop: 48, tablet: 28, mobile: 16 };
   var DPR_CAP = 2;
@@ -44,6 +55,50 @@
   function readColor() {
     var v = getComputedStyle(document.documentElement).getPropertyValue("--snow");
     return v ? v.trim() : snowColor;
+  }
+
+  // 迸散光点配色同样读自主题变量
+  function readSparks() {
+    var cs = getComputedStyle(document.documentElement);
+    var cool = cs.getPropertyValue("--spark-cool").trim();
+    var warm = cs.getPropertyValue("--spark-warm").trim();
+    if (cool) sparkCool = cool;
+    if (warm) sparkWarm = warm;
+  }
+
+  // 指针移动只记录目标坐标，实际偏移在 rAF 里消费，不做任何布局读写
+  function onPointerMove(e) {
+    if (!W || !H) return;
+    pointer.tx = (e.clientX / W) * 2 - 1;
+    pointer.ty = (e.clientY / H) * 2 - 1;
+  }
+
+  // 点击：以点击位置为圆心迸散一次，超过并存上限则不再新增
+  function onClick(e) {
+    for (var i = 0; i < BURST; i++) {
+      if (sparks.length >= BURST_MAX) break;
+      var angle = (Math.PI * 2 * i) / BURST + rand(-0.2, 0.2);
+      var speed = rand(0.8, 2.2);
+      sparks.push({
+        x: e.clientX,
+        y: e.clientY,
+        vx: Math.cos(angle) * speed * 3,
+        vy: Math.sin(angle) * speed * 3 - 0.4,
+        r: rand(0.6, 1.6),
+        life: SPARK_LIFE,
+        color: i % 3 === 0 ? sparkWarm : sparkCool
+      });
+    }
+  }
+
+  function bind() {
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    document.addEventListener("click", onClick, { passive: true });
+  }
+
+  function unbind() {
+    window.removeEventListener("pointermove", onPointerMove);
+    document.removeEventListener("click", onClick);
   }
 
   // 播种：r 越大落得越快，用速度差制造纵深感，不做模糊与缩放
@@ -76,21 +131,50 @@
   }
 
   function frame(t) {
+    var dt = lastT ? Math.min(t - lastT, 50) : 16;
+    lastT = t;
+
+    // 指针位置缓动跟随，视差不会硬跳
+    pointer.x += (pointer.tx - pointer.x) * 0.06;
+    pointer.y += (pointer.ty - pointer.y) * 0.06;
+
     ctx.clearRect(0, 0, W, H);
-    ctx.fillStyle = snowColor;
     var sec = t / 1000;
 
+    ctx.fillStyle = snowColor;
     for (var i = 0; i < particles.length; i++) {
       var p = particles[i];
-      p.y += p.vy;
+      p.y += p.vy * (dt / 16);
       if (p.y > H + 2) {
         p.y = -2;
         p.x = rand(0, W);
       }
-      var x = p.x + Math.sin(sec * 0.6 + p.phase) * p.amp * 6;
+      // 视差：r 越大（越近）偏移越多；最远一层几乎不动
+      var depth = p.r / 2.2;
+      var x = p.x + Math.sin(sec * 0.6 + p.phase) * p.amp * 6 + pointer.x * depth * PARALLAX;
+      var y = p.y + pointer.y * depth * PARALLAX;
       ctx.globalAlpha = p.alpha;
       ctx.beginPath();
-      ctx.arc(x, p.y, p.r, 0, 6.2832);
+      ctx.arc(x, y, p.r, 0, 6.2832);
+      ctx.fill();
+    }
+
+    // 点击迸散：短命光点，金 / 朱红点缀
+    for (var s = sparks.length - 1; s >= 0; s--) {
+      var k = sparks[s];
+      k.life -= dt;
+      if (k.life <= 0) {
+        sparks.splice(s, 1);
+        continue;
+      }
+      k.x += k.vx * (dt / 16);
+      k.y += k.vy * (dt / 16);
+      k.vx *= 0.96;
+      k.vy = k.vy * 0.96 + 0.03;
+      ctx.globalAlpha = (k.life / SPARK_LIFE) * 0.9;
+      ctx.fillStyle = k.color;
+      ctx.beginPath();
+      ctx.arc(k.x, k.y, k.r, 0, 6.2832);
       ctx.fill();
     }
 
@@ -101,6 +185,9 @@
   function start() {
     if (rafId || !ctx) return;
     snowColor = readColor();
+    readSparks();
+    lastT = 0;
+    bind();
     rafId = window.requestAnimationFrame(frame);
   }
 
@@ -109,6 +196,8 @@
       window.cancelAnimationFrame(rafId);
       rafId = 0;
     }
+    unbind();
+    sparks.length = 0;
     // 切换主题时清一次，避免 300ms 颜色过渡里残留上一主题的雪点
     ctx.clearRect(0, 0, W, H);
   }
