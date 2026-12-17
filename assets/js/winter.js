@@ -24,7 +24,7 @@
   var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   // 交互状态：指针归一化坐标（-1..1，缓动跟随）与短命光点
-  var pointer = { x: 0, y: 0, tx: 0, ty: 0 };
+  var pointer = { x: 0, y: 0, tx: 0, ty: 0, visible: false, movedAt: 0, lastX: 0, lastY: 0 };
   var sparks = [];
   var sparkCool = "#E3C07A";
   var sparkWarm = "#C0473C";
@@ -34,6 +34,19 @@
   var SPARK_LIFE = 600;    // 光点寿命（ms）
   var PARALLAX = 32;       // 最近一层雪点的最大视差位移（px）
   var GLOW_MAX = 8;        // 带光晕的近景雪点上限
+
+  // 指针轨迹：光带 + 星尘
+  var trail = [];
+  var dust = [];
+  var trailColor = "#E3C07A";
+  var dustColor = "rgba(227, 192, 122, 0.75)";
+  var TRAIL_MAX = 24;      // 光带最多保留的采样点
+  var TRAIL_STEP = 8;      // 采样最小间距（px）
+  var TRAIL_GAP = 24;      // 采样最小间隔（ms）
+  var TRAIL_LIFE = 520;    // 光带寿命（ms）
+  var DUST_MAX = 30;       // 星尘并存上限
+  var DUST_LIFE = 600;     // 星尘寿命（ms）
+  var dustFlip = false;
 
   // 密度：桌面 64 / 平板 36 / 手机 20（硬上限 72）
   var COUNT = { desktop: 64, tablet: 36, mobile: 20 };
@@ -64,8 +77,54 @@
     var cs = getComputedStyle(document.documentElement);
     var cool = cs.getPropertyValue("--spark-cool").trim();
     var warm = cs.getPropertyValue("--spark-warm").trim();
+    var tr = cs.getPropertyValue("--trail").trim();
+    var du = cs.getPropertyValue("--dust").trim();
     if (cool) { sparkCool = cool; goldColor = cool; }
     if (warm) sparkWarm = warm;
+    if (tr) trailColor = tr;
+    if (du) dustColor = du;
+  }
+
+  // 指针移动：更新视差目标；按距离与时间双阈值记一个光带点，并撒星尘
+  function onPointerMove(e) {
+    if (!W || !H) return;
+    pointer.visible = true;
+    pointer.tx = (e.clientX / W) * 2 - 1;
+    pointer.ty = (e.clientY / H) * 2 - 1;
+
+    var now = performance.now();
+    pointer.movedAt = now;
+
+    var dx = e.clientX - pointer.lastX;
+    var dy = e.clientY - pointer.lastY;
+    if (
+      trail.length &&
+      (Math.abs(dx) < TRAIL_STEP && Math.abs(dy) < TRAIL_STEP)
+    ) return;
+    if (trail.length && now - trail[trail.length - 1].t < TRAIL_GAP) return;
+
+    pointer.lastX = e.clientX;
+    pointer.lastY = e.clientY;
+    trail.push({ x: e.clientX, y: e.clientY, t: now });
+    if (trail.length > TRAIL_MAX) trail.shift();
+
+    // 隔点撒一颗星尘，避免每帧都新增
+    dustFlip = !dustFlip;
+    if (dustFlip && dust.length < DUST_MAX) {
+      dust.push({
+        x: e.clientX + rand(-6, 6),
+        y: e.clientY + rand(-6, 6),
+        vx: rand(-0.25, 0.25),
+        vy: rand(-0.3, 0.1),
+        r: rand(0.8, 1.6),
+        life: DUST_LIFE
+      });
+    }
+  }
+
+  function onPointerLeave() {
+    pointer.visible = false;
+    trail.length = 0;
   }
 
   // 指针移动只记录目标坐标，实际偏移在 rAF 里消费，不做任何布局读写
@@ -95,11 +154,13 @@
 
   function bind() {
     window.addEventListener("pointermove", onPointerMove, { passive: true });
+    document.addEventListener("pointerleave", onPointerLeave, { passive: true });
     document.addEventListener("click", onClick, { passive: true });
   }
 
   function unbind() {
     window.removeEventListener("pointermove", onPointerMove);
+    document.removeEventListener("pointerleave", onPointerLeave);
     document.removeEventListener("click", onClick);
   }
 
@@ -196,6 +257,42 @@
     }
 
     ctx.globalAlpha = 1;
+
+    // ---- 指针光带：逐段渐隐，越旧越细越淡 ----
+    while (trail.length && t - trail[0].t > TRAIL_LIFE) trail.shift();
+    if (trail.length > 1) {
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.strokeStyle = trailColor;
+      for (var i = 1; i < trail.length; i++) {
+        var k = 1 - (t - trail[i].t) / TRAIL_LIFE;
+        if (k <= 0) continue;
+        ctx.globalAlpha = 0.5 * k;
+        ctx.lineWidth = 0.4 + 1.8 * k;
+        ctx.beginPath();
+        ctx.moveTo(trail[i - 1].x, trail[i - 1].y);
+        ctx.lineTo(trail[i].x, trail[i].y);
+        ctx.stroke();
+      }
+    }
+
+    // ---- 星尘：沿轨迹洒落，缓慢上浮后消散 ----
+    for (var d = dust.length - 1; d >= 0; d--) {
+      var u = dust[d];
+      u.life -= dt;
+      if (u.life <= 0) {
+        dust.splice(d, 1);
+        continue;
+      }
+      u.x += u.vx;
+      u.y += u.vy;
+      ctx.globalAlpha = (u.life / DUST_LIFE) * 0.7;
+      ctx.fillStyle = dustColor;
+      ctx.beginPath();
+      ctx.arc(u.x, u.y, u.r, 0, 6.2832);
+      ctx.fill();
+    }
+
     rafId = window.requestAnimationFrame(frame);
   }
 
@@ -215,6 +312,8 @@
     }
     unbind();
     sparks.length = 0;
+    trail.length = 0;
+    dust.length = 0;
     // 切换主题时清一次，避免 300ms 颜色过渡里残留上一主题的雪点
     ctx.clearRect(0, 0, W, H);
   }
