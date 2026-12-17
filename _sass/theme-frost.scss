@@ -51,6 +51,14 @@
   --fire-a:          #E3C07A;                     // 烟花 金
   --fire-b:          #C0473C;                     // 烟花 朱红
   --fire-c:          #F3EBDC;                     // 烟花 米白
+
+  // ---- WebGL 粒子舞台（assets/stage/*）----
+  --stage-bg:        #060607;                     // 舞台底色 纯黑
+  --stage-gold:      #C9A45C;                     // 香槟金 主色
+  --stage-gold-hi:   #E9D5A1;                     // 香槟金 高光
+  --stage-cold:      #DCEFE6;                     // 冷调（前段 / 冷色档）
+  --stage-warm:      #F0C27A;                     // 暖调（后段 / 暖色档）
+  --stage-scrim:     rgba(6, 6, 7, 0.16);         // hero 文字下的遮罩强度
 }
 
 // ------------------------------------------------------------

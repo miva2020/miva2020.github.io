@@ -1,0 +1,13 @@
+<!-- ============================================================
+     _includes/winter-stage.html — WebGL 粒子舞台（仅 frost 主题启用）
+     结构：
+       .winter-stage          固定/首屏舞台容器（z-index 0，正文在其上）
+         .winter-stage__canvas  Three.js 渲染目标，由 assets/stage/boot.js 接管
+     说明：
+       1. 初始 opacity: 0，只有 scene.js 真正渲出首帧后才把
+          <html data-stage="on">，避免 WebGL 失败时出现空白。
+       2. 未启用 / 不支持时，_includes/winter-scene.html 的 SVG 树照常显示。
+     ============================================================ -->
+<div class="winter-stage" aria-hidden="true">
+  <canvas class="winter-stage__canvas"></canvas>
+</div>
