@@ -1,11 +1,11 @@
 // ============================================================================
-// assets/js/snow.js — 冬季限定雪效（仅 frost 主题运行）
+// assets/js/winter.js — 冬季限定雪效与光标特效（仅 frost 主题运行）
 // 作用：
 //   1. 只在 data-theme="frost" 时启动；其他主题不创建循环、不注册移动监听。
 //   2. 单个 canvas + 单个 requestAnimationFrame，绘制数量受限的雪点。
 //   3. 页面隐藏时停止；prefers-reduced-motion 时不启动。
 //   4. 移动端降低密度；DPR 上限 2，避免高分屏 3 倍填充。
-// 依赖：.snow-canvas（_layouts/default.html）、--snow（theme-frost.scss）。
+// 依赖：.snow-canvas（_layouts/default.html）、--snow / --spark-*（theme-frost.scss）。
 // 原生 JS，无第三方动画库。
 // ============================================================================
 
@@ -19,6 +19,7 @@
   var particles = [];
   var rafId = 0;
   var snowColor = "rgba(255, 255, 255, 0.72)";
+  var goldColor = "#E3C07A";
   var resizeTimer = 0;
   var reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -31,10 +32,11 @@
   var BURST = 14;          // 单次点击光点数
   var BURST_MAX = 40;      // 同屏光点并存上限
   var SPARK_LIFE = 600;    // 光点寿命（ms）
-  var PARALLAX = 20;       // 最近一层雪点的最大视差位移（px）
+  var PARALLAX = 32;       // 最近一层雪点的最大视差位移（px）
+  var GLOW_MAX = 8;        // 带光晕的近景雪点上限
 
-  // 密度：桌面 48 / 平板 28 / 手机 16（硬上限 60）
-  var COUNT = { desktop: 48, tablet: 28, mobile: 16 };
+  // 密度：桌面 64 / 平板 36 / 手机 20（硬上限 72）
+  var COUNT = { desktop: 64, tablet: 36, mobile: 20 };
   var DPR_CAP = 2;
 
   function rand(min, max) {
@@ -62,7 +64,7 @@
     var cs = getComputedStyle(document.documentElement);
     var cool = cs.getPropertyValue("--spark-cool").trim();
     var warm = cs.getPropertyValue("--spark-warm").trim();
-    if (cool) sparkCool = cool;
+    if (cool) { sparkCool = cool; goldColor = cool; }
     if (warm) sparkWarm = warm;
   }
 
@@ -101,20 +103,25 @@
     document.removeEventListener("click", onClick);
   }
 
-  // 播种：r 越大落得越快，用速度差制造纵深感，不做模糊与缩放
+  // 播种：r 越大落得越快，用速度差制造纵深感；两成雪点混金，近景少量加光晕
   function seed() {
     var n = density();
+    var glows = 0;
     particles.length = 0;
     for (var i = 0; i < n; i++) {
-      var r = rand(0.8, 2.2);
+      var r = rand(1.0, 2.6);
+      var glow = r > 2.2 && glows < GLOW_MAX;
+      if (glow) glows++;
       particles.push({
         x: rand(0, W),
         y: rand(0, H),
         r: r,
-        alpha: rand(0.25, 0.55),
-        vy: rand(0.15, 0.45) * (0.6 + r / 2.2),
-        amp: rand(0.15, 0.45),
-        phase: rand(0, Math.PI * 2)
+        alpha: rand(0.35, 0.7),
+        vy: rand(0.18, 0.5) * (0.55 + r / 2.6),
+        amp: rand(0.2, 0.55),
+        phase: rand(0, Math.PI * 2),
+        gold: Math.random() < 0.2,
+        glow: glow
       });
     }
   }
@@ -150,10 +157,20 @@
         p.x = rand(0, W);
       }
       // 视差：r 越大（越近）偏移越多；最远一层几乎不动
-      var depth = p.r / 2.2;
+      var depth = p.r / 2.6;
       var x = p.x + Math.sin(sec * 0.6 + p.phase) * p.amp * 6 + pointer.x * depth * PARALLAX;
       var y = p.y + pointer.y * depth * PARALLAX;
+
+      if (p.glow) {
+        ctx.globalAlpha = p.alpha * 0.14;
+        ctx.fillStyle = p.gold ? goldColor : snowColor;
+        ctx.beginPath();
+        ctx.arc(x, y, p.r * 2.6, 0, 6.2832);
+        ctx.fill();
+      }
+
       ctx.globalAlpha = p.alpha;
+      ctx.fillStyle = p.gold ? goldColor : snowColor;
       ctx.beginPath();
       ctx.arc(x, y, p.r, 0, 6.2832);
       ctx.fill();
