@@ -33,7 +33,8 @@ jekyll serve
 - 顶部导航：`_data/navigation.yml`（指向四个独立页面，`url` 必须带尾斜杠）
 - 站点标题、SEO、永久链接：`_config.yml`
 - 新建文章：`_posts/YYYY-MM-DD-标题.md`（自动套用 `_layouts/post.html`）
-- 主题颜色：`_sass/theme-warm.scss`、`_sass/theme-ocean.scss`；字号/间距/动效：`_sass/tokens.scss`
+- 主题颜色：`_sass/theme-warm.scss`（奶油暖阳）、`_sass/theme-ocean.scss`（海盐天空）、`_sass/theme-frost.scss`（雪夜松林·冬季限定）；字号/间距/动效：`_sass/tokens.scss`
+- 雪效：只在「雪夜松林」主题下由 `assets/js/snow.js` 绘制，密度/上限在文件顶部常量；系统开启「减少动态」或页面隐藏时自动停止
 - 每日短句：`assets/js/daily-quote.js` 顶部 `quotes` 数组（显示在页脚）
 
 ## 文件结构
@@ -50,8 +51,9 @@ _includes/               hero / stats / now / growth / posts-preview / projects-
                          project-item / growth-item / post-item / section-head / header / footer
 _data/                   profile / now / projects / growth / navigation
 _posts/                  文章
-_sass/                   tokens / theme-warm / theme-ocean / main / cards / prose / page / syntax
+_sass/                   tokens / theme-warm / theme-ocean / theme-frost / main / cards /
+                         prose / page / syntax / winter
 assets/css/style.scss    CSS 入口（唯一 CSS 入口）
-assets/js/               主题切换 + 每日短句
+assets/js/               主题切换 + 雪效 + 每日短句
 ```
 
