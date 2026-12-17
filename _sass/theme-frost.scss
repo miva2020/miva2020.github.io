@@ -40,10 +40,10 @@
   --spark-warm:      #C0473C;                     // 点击迸散 朱红
 
   // ---- 场景层（_sass/winter-scene.scss）----
-  --scene-tree:      #1B3A2E;                     // 圣诞树主体
-  --scene-light:     #D8B87A;                     // 灯串金
-  --scene-opacity:   0.22;                        // 整层不透明度上限（一键调淡）
-  --deer-ink:        #D8B87A;                     // 驯鹿描边
+  --scene-tree:      #2A5B45;                     // 圣诞树主体（比底色亮一档，保证可见）
+  --scene-light:     #F2D79A;                     // 灯串金
+  --scene-opacity:   0.35;                        // 整层不透明度（一键调淡）
+  --deer-ink:        #E3C07A;                     // 驯鹿描边
 
   // ---- 指针轨迹与静止烟花（assets/js/winter.js 读取）----
   --trail:           #E3C07A;                     // 光带
