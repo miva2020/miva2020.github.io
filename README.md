@@ -34,7 +34,8 @@ jekyll serve
 - 站点标题、SEO、永久链接：`_config.yml`
 - 新建文章：`_posts/YYYY-MM-DD-标题.md`（自动套用 `_layouts/post.html`）
 - 主题颜色：`_sass/theme-warm.scss`（奶油暖阳）、`_sass/theme-ocean.scss`（海盐天空）、`_sass/theme-frost.scss`（雪夜松林·冬季限定）；字号/间距/动效：`_sass/tokens.scss`
-- 雪效：只在「雪夜松林」主题下由 `assets/js/snow.js` 绘制，密度/上限在文件顶部常量；系统开启「减少动态」或页面隐藏时自动停止
+- 雪效与光标特效：只在「雪夜松林」主题下由 `assets/js/winter.js` 绘制——飘雪、鼠标光带与星尘、点击迸散、指针静止后的烟花；场景装饰（圣诞树 / 驯鹿）在 `_includes/winter-scene.html` 与 `_sass/winter-scene.scss`
+- 效果强度：`winter.js` 顶部 `QUALITY` 三档（high / mid / low）控制密度与开关，`theme-frost.scss` 的 `--scene-opacity` 控制场景层浓淡；系统开启「减少动态」、页面隐藏、`saveData` 或小屏时自动降级
 - 每日短句：`assets/js/daily-quote.js` 顶部 `quotes` 数组（显示在页脚）
 
 ## 文件结构
@@ -52,8 +53,8 @@ _includes/               hero / stats / now / growth / posts-preview / projects-
 _data/                   profile / now / projects / growth / navigation
 _posts/                  文章
 _sass/                   tokens / theme-warm / theme-ocean / theme-frost / main / cards /
-                         prose / page / syntax / winter
+                         prose / page / syntax / winter / winter-scene
 assets/css/style.scss    CSS 入口（唯一 CSS 入口）
-assets/js/               主题切换 + 雪效 + 每日短句
+assets/js/               主题切换 + 雪效与光标特效 + 每日短句
 ```
 

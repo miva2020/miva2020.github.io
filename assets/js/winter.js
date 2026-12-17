@@ -29,11 +29,9 @@
   var sparkCool = "#E3C07A";
   var sparkWarm = "#C0473C";
   var lastT = 0;
-  var BURST = 14;          // 单次点击光点数
-  var BURST_MAX = 40;      // 同屏光点并存上限
+  var BURST_MAX = 40;      // 点击光点并存上限
   var SPARK_LIFE = 600;    // 光点寿命（ms）
   var PARALLAX = 32;       // 最近一层雪点的最大视差位移（px）
-  var GLOW_MAX = 8;        // 带光晕的近景雪点上限
 
   // 指针轨迹：光带 + 星尘
   var trail = [];
@@ -54,25 +52,35 @@
   var fireB = "#C0473C";
   var fireC = "#F3EBDC";
   var IDLE_MS = 900;       // 静止多久后开始
-  var PERIOD_MS = 2600;    // 两轮之间间隔
   var FIRE_BURST = 20;     // 每轮粒子数
   var FIRE_MAX = 120;      // 同屏上限
   var FIRE_LIFE = 900;     // 单粒寿命
   var MAX_ROUNDS = 3;      // 连续轮数上限
   var idle = { rounds: 0, nextAt: 0 };
 
-  // 密度：桌面 64 / 平板 36 / 手机 20（硬上限 72）
-  var COUNT = { desktop: 64, tablet: 36, mobile: 20 };
+  // 三档质量：按视口宽度、省流模式、CPU 核数在运行时选择
+  var QUALITY = {
+    high: { snow: 64, glow: 8, trail: true,  dust: true,  burst: 16, fire: true,  period: 2600 },
+    mid:  { snow: 36, glow: 4, trail: false, dust: true,  burst: 12, fire: true,  period: 4000 },
+    low:  { snow: 20, glow: 0, trail: false, dust: false, burst: 8,  fire: false, period: 0 }
+  };
+  var profile = QUALITY.high;
   var DPR_CAP = 2;
+
+  function pickQuality() {
+    var save = navigator.connection && navigator.connection.saveData;
+    var cores = navigator.hardwareConcurrency || 8;
+    if (save || W < 600) return "low";
+    if (W < 900 || cores <= 2) return "mid";
+    return "high";
+  }
 
   function rand(min, max) {
     return min + Math.random() * (max - min);
   }
 
   function density() {
-    if (W < 600) return COUNT.mobile;
-    if (W < 900) return COUNT.tablet;
-    return COUNT.desktop;
+    return profile.snow;
   }
 
   function isFrost() {
@@ -134,7 +142,7 @@
 
     // 隔点撒一颗星尘，避免每帧都新增
     dustFlip = !dustFlip;
-    if (dustFlip && dust.length < DUST_MAX) {
+    if (profile.dust && dustFlip && dust.length < DUST_MAX) {
       dust.push({
         x: e.clientX + rand(-6, 6),
         y: e.clientY + rand(-6, 6),
@@ -153,9 +161,9 @@
 
   // 点击：以点击位置为圆心迸散一次，超过并存上限则不再新增
   function onClick(e) {
-    for (var i = 0; i < BURST; i++) {
+    for (var i = 0; i < profile.burst; i++) {
       if (sparks.length >= BURST_MAX) break;
-      var angle = (Math.PI * 2 * i) / BURST + rand(-0.2, 0.2);
+      var angle = (Math.PI * 2 * i) / profile.burst + rand(-0.2, 0.2);
       var speed = rand(0.8, 2.2);
       sparks.push({
         x: e.clientX,
@@ -206,7 +214,7 @@
     particles.length = 0;
     for (var i = 0; i < n; i++) {
       var r = rand(1.0, 2.6);
-      var glow = r > 2.2 && glows < GLOW_MAX;
+      var glow = r > 2.2 && glows < profile.glow;
       if (glow) glows++;
       particles.push({
         x: rand(0, W),
@@ -226,6 +234,7 @@
     var dpr = Math.min(window.devicePixelRatio || 1, DPR_CAP);
     W = window.innerWidth;
     H = window.innerHeight;
+    profile = QUALITY[pickQuality()];
     layer.width = Math.round(W * dpr);
     layer.height = Math.round(H * dpr);
     // 坐标空间直接用 CSS 像素，避免每帧乘除 DPR
@@ -295,7 +304,7 @@
 
     // ---- 指针光带：逐段渐隐，越旧越细越淡 ----
     while (trail.length && t - trail[0].t > TRAIL_LIFE) trail.shift();
-    if (trail.length > 1) {
+    if (profile.trail && trail.length > 1) {
       ctx.lineCap = "round";
       ctx.lineJoin = "round";
       ctx.strokeStyle = trailColor;
@@ -329,12 +338,12 @@
     }
 
     // ---- 静止烟花：指针停 900ms 后开一轮，每 2.6s 一轮，最多连续 3 轮 ----
-    if (pointer.visible && idle.rounds < MAX_ROUNDS && t - pointer.movedAt > IDLE_MS) {
+    if (profile.fire && pointer.visible && idle.rounds < MAX_ROUNDS && t - pointer.movedAt > IDLE_MS) {
       if (!idle.nextAt) idle.nextAt = t;
       if (t >= idle.nextAt) {
         launch(pointer.rawX, pointer.rawY - 40);
         idle.rounds++;
-        idle.nextAt = t + PERIOD_MS;
+        idle.nextAt = t + profile.period;
       }
     }
 
