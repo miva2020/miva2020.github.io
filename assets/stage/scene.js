@@ -12,11 +12,12 @@ import { createGalaxy } from "./galaxy.js";
 import { createSky } from "./sky.js";
 import { createInteraction } from "./interact.js";
 import { createPost } from "./post.js";
-import { getProfile } from "./quality.js";
+import { getProfile, particleCount } from "./quality.js";
 
 const BG = 0x060607;
 
-export function start(canvas, qualityName) {
+export function start(canvas, qualityName, hooks) {
+  const cb = hooks || {};
   const profile = getProfile(qualityName);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -107,12 +108,73 @@ export function start(canvas, qualityName) {
     updateStarUv();
     post.render(starUv, 0);
     document.documentElement.setAttribute("data-stage", "on");
+    if (cb.onStats) {
+      cb.onStats({
+        fps: 0,
+        frameMs: 0,
+        quality: qualityName,
+        particles: particleCount(profile),
+        programs: renderer.info.programs.length,
+        dpr: Math.min(window.devicePixelRatio || 1, profile.dpr),
+        width: renderer.domElement.width,
+        height: renderer.domElement.height
+      });
+    }
+  }
+
+  // ---- 帧时间看门狗：连续两个 2 秒窗口低于 48fps 就请求降档 ----
+  let wAcc = 0;
+  let wFrames = 0;
+  let wBad = 0;
+  let wLife = 0;
+  let sAcc = 0;
+  let sFrames = 0;
+
+  function perf(dt) {
+    sAcc += dt;
+    sFrames++;
+    if (sAcc >= 0.5 && cb.onStats) {
+      cb.onStats({
+        fps: sFrames / sAcc,
+        frameMs: (sAcc / sFrames) * 1000,
+        quality: qualityName,
+        particles: particleCount(profile),
+        programs: renderer.info.programs.length,
+        dpr: Math.min(window.devicePixelRatio || 1, profile.dpr),
+        width: renderer.domElement.width,
+        height: renderer.domElement.height
+      });
+      sAcc = 0;
+      sFrames = 0;
+    }
+
+    if (!cb.onDegrade || reduced) return;
+    wLife += dt;
+    if (wLife < 4) return;   // 预热：跳过首帧编译与纹理上传
+    wAcc += dt;
+    wFrames++;
+    if (wAcc < 2) return;
+    const fps = wFrames / wAcc;
+    wAcc = 0;
+    wFrames = 0;
+    if (fps < 48) {
+      wBad++;
+      if (wBad >= 2) {
+        wBad = 0;
+        cb.onDegrade(qualityName);
+        pause();
+        return;
+      }
+    } else {
+      wBad = 0;
+    }
   }
 
   function frame() {
     if (!running) return;
     const dt = clock.getDelta();
     elapsed += dt;
+    if (dt > 0 && dt < 2) perf(dt);
     tree.update(elapsed);
     galaxy.update(elapsed);
     sky.update(elapsed);

@@ -41,3 +41,24 @@
 @media (prefers-reduced-motion: reduce) {
   .winter-stage { transition: none; }
 }
+
+// ============================================================
+// 调试面板：只在地址栏加 ?stage=perf 时由 boot.js 创建
+// 定位左下角，等宽字体，不接收指针事件，不会挡住正文操作
+// ============================================================
+.stage-perf {
+  position: fixed;
+  left: 12px;
+  bottom: 12px;
+  z-index: 9999;
+  max-width: 320px;
+  padding: 10px 12px;
+  border: 1px solid rgba(233, 213, 161, 0.28);
+  border-radius: 8px;
+  background: rgba(6, 10, 8, 0.86);
+  color: #E9D5A1;
+  font: 12px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  white-space: pre;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}

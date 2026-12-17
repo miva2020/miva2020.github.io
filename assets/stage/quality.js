@@ -41,4 +41,17 @@ export function getProfile(name) {
   return PROFILES[name] || PROFILES.mid;
 }
 
+const ORDER = ["high", "mid", "low"];
+
+// 降档：high → mid → low → null（null 表示回落到 SVG 场景）
+export function nextQuality(name) {
+  const i = ORDER.indexOf(name);
+  if (i < 0 || i >= ORDER.length - 1) return null;
+  return ORDER[i + 1];
+}
+
+export function particleCount(p) {
+  return p.ribbon + p.dust + p.galaxy + p.stars;
+}
+
 export { PROFILES };
