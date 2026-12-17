@@ -7,6 +7,7 @@
 
 import { THREE } from "../vendor/three-stage.r171.min.js";
 import { createTree } from "./tree.js";
+import { createPost } from "./post.js";
 import { getProfile } from "./quality.js";
 
 const BG = 0x060607;
@@ -23,21 +24,27 @@ export function start(canvas, qualityName) {
     powerPreference: "high-performance"
   });
   renderer.setClearColor(BG, 1);
-  renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.05;
+  // HDR 交给 post.js 统一 tonemap，这里保持线性
+  renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+  renderer.toneMapping = THREE.NoToneMapping;
 
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(BG);
 
   const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 60);
-  camera.position.set(0, 1.55, 14.2);
-  camera.lookAt(0, 1.4, 0);
+  camera.position.set(0, 2.1, 14.2);
+  camera.lookAt(0, 1.95, 0);
 
   const tree = createTree(profile, Math.min(window.devicePixelRatio || 1, profile.dpr));
-  tree.group.position.set(3.05, 0, 0);
-  tree.group.scale.setScalar(0.72);
+  tree.group.position.set(3.32, 0, 0);
+  tree.group.scale.setScalar(0.83);
   scene.add(tree.group);
+
+  let starSprite = null;
+  tree.group.traverse(function (o) { if (o.isSprite) starSprite = o; });
+  const post = createPost(renderer, scene, camera, profile);
+  const starUv = new THREE.Vector2(0.72, 0.12);
+  const tmpV = new THREE.Vector3();
 
   let running = false;
   let rafId = 0;
@@ -51,11 +58,22 @@ export function start(canvas, qualityName) {
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
+    const dpr = Math.min(window.devicePixelRatio || 1, profile.dpr);
+    post.setSize(Math.round(w * dpr), Math.round(h * dpr));
+  }
+
+  // 树顶星投影到屏幕 UV，供体积光使用
+  function updateStarUv() {
+    if (!starSprite) return;
+    starSprite.getWorldPosition(tmpV);
+    tmpV.project(camera);
+    starUv.set(tmpV.x * 0.5 + 0.5, tmpV.y * 0.5 + 0.5);
   }
 
   function firstFrame() {
     tree.update(0);
-    renderer.render(scene, camera);
+    updateStarUv();
+    post.render(starUv, 0);
     document.documentElement.setAttribute("data-stage", "on");
   }
 
@@ -64,7 +82,8 @@ export function start(canvas, qualityName) {
     const dt = clock.getDelta();
     elapsed += dt;
     tree.update(elapsed);
-    renderer.render(scene, camera);
+    updateStarUv();
+    post.render(starUv, 0);
     rafId = window.requestAnimationFrame(frame);
   }
 
@@ -135,6 +154,7 @@ export function start(canvas, qualityName) {
         o.material.dispose();
       }
     });
+    post.dispose();
     renderer.dispose();
   }
 

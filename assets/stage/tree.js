@@ -10,7 +10,7 @@ import { THREE } from "../vendor/three-stage.r171.min.js";
 // 树体尺寸（世界单位）
 const HEIGHT = 6.4;
 const BASE_RADIUS = 2.15;
-const TURNS = 9;
+const TURNS = 7;
 
 // 冷白 → 香槟金的竖直渐变，对应「顶部冷、底部暖」
 const COLOR_TOP = new THREE.Color("#DCEFE6");
@@ -96,9 +96,9 @@ function radiusAt(t) {
 // ---- 螺旋光带 ----
 function buildRibbons(count, pixelRatio) {
   const strands = [
-    { share: 0.5, width: 0.072, phase: 0.0, turns: TURNS, radius: 1.0, size: 1.0 },
-    { share: 0.25, width: 0.038, phase: 2.15, turns: TURNS + 0.6, radius: 0.94, size: 0.85 },
-    { share: 0.25, width: 0.038, phase: 4.25, turns: TURNS - 0.55, radius: 1.05, size: 0.85 }
+    { share: 0.5, width: 0.115, phase: 0.0, turns: TURNS, radius: 1.0, size: 1.0 },
+    { share: 0.25, width: 0.062, phase: 2.15, turns: TURNS + 0.6, radius: 0.94, size: 0.85 },
+    { share: 0.25, width: 0.062, phase: 4.25, turns: TURNS - 0.55, radius: 1.05, size: 0.85 }
   ];
 
   const total = count;
@@ -129,7 +129,7 @@ function buildRibbons(count, pixelRatio) {
 
       const edge = 1 - Math.min(1, Math.abs(jitterR) / (s.width * 1.6));
       size[i] = (0.85 + r() * 1.25) * s.size;
-      alpha[i] = (0.20 + 0.46 * edge) * (0.6 + r() * 0.5);
+      alpha[i] = (0.26 + 0.50 * edge) * (0.65 + r() * 0.45);
       colorAt(t, c);
       color[i * 3] = c.r;
       color[i * 3 + 1] = c.g;
@@ -169,7 +169,7 @@ function buildDust(count, pixelRatio) {
     pos[i * 3 + 2] = Math.sin(a) * rr;
 
     size[i] = 1.8 + r() * 2.1;
-    alpha[i] = 0.17 + r() * 0.42;
+    alpha[i] = 0.13 + r() * 0.32;
     colorAt(t, c).multiplyScalar(1.05 + r() * 0.45);
     color[i * 3] = c.r;
     color[i * 3 + 1] = c.g;
@@ -248,7 +248,7 @@ export function createTree(profile, pixelRatio) {
     })
   );
   star.position.set(0, HEIGHT + 0.18, 0);
-  star.scale.setScalar(2.1 * profile.starSize);
+  star.scale.setScalar(2.6 * profile.starSize);
   group.add(star);
 
   return {
@@ -257,7 +257,7 @@ export function createTree(profile, pixelRatio) {
     update(t) {
       ribbons.rotation.y = t * profile.rotate;
       dust.rotation.y = -t * profile.rotate * 0.45;
-      star.scale.setScalar((2.1 + Math.sin(t * 1.4) * 0.05) * profile.starSize);
+      star.scale.setScalar((2.6 + Math.sin(t * 1.4) * 0.06) * profile.starSize);
     }
   };
 }
