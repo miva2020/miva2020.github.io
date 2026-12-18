@@ -1,0 +1,80 @@
+---
+layout: page
+title: 写文章
+kicker: 06 / WRITE
+lead: 填完表单，点「去发布」会带着文件名和 front matter 打开 GitHub 的新建文件页；正文太长超过链接上限时，改用「复制 Markdown」粘贴。
+description: 站内写文章入口：自动生成文章文件名与 front matter，并跳转 GitHub 新建文件页。
+noindex: true
+---
+
+<!-- ============================================================
+     write/index.html — 站内写文章入口（/write/，noindex）
+     作用：表单 → assets/js/write-post.js 生成 _posts 文件名与 front matter，
+           拼出 GitHub「新建文件」链接（filename + value 两个查询参数）。
+     字段：标题 / 日期 / 分类 / 标签 / 摘要 / 正文 / 英文短链（可选）。
+     说明：链接长度有上限，正文过长时改用「复制 Markdown」到 GitHub 粘贴。
+     ============================================================ -->
+
+<form class="write-form" id="write-form">
+  <div class="write-field">
+    <label for="write-title">标题</label>
+    <input type="text" id="write-title" name="title" maxlength="80" required placeholder="例如：Jekyll 双主题踩坑记">
+  </div>
+
+  <div class="write-field-row">
+    <div class="write-field">
+      <label for="write-date">日期</label>
+      <input type="date" id="write-date" name="date" required value="{{ site.time | date: '%Y-%m-%d' }}">
+      <p class="write-hint">选今天或更早：未来日期的文章 Jekyll 不会生成。</p>
+    </div>
+
+    <div class="write-field">
+      <label for="write-slug">英文短链</label>
+      <input type="text" id="write-slug" name="slug" pattern="[A-Za-z0-9_-]*" placeholder="留空自动生成">
+      <p class="write-hint">只支持字母、数字、连字符；决定文章 URL 的最后一段，中文标题留空会退化成日期 + 短哈希。</p>
+    </div>
+  </div>
+
+  <div class="write-field-row">
+    <div class="write-field">
+      <label for="write-categories">分类</label>
+      <input type="text" id="write-categories" name="categories" placeholder="随笔, 前端">
+      <p class="write-hint">多个分类用逗号分隔。</p>
+    </div>
+
+    <div class="write-field">
+      <label for="write-tags">标签</label>
+      <input type="text" id="write-tags" name="tags" placeholder="Jekyll, AI">
+      <p class="write-hint">多个标签用逗号分隔。</p>
+    </div>
+  </div>
+
+  <div class="write-field">
+    <label for="write-summary">摘要</label>
+    <textarea id="write-summary" name="summary" rows="3" placeholder="一到两句话，写进 front matter 的 description"></textarea>
+  </div>
+
+  <div class="write-field">
+    <label for="write-body">正文</label>
+    <textarea class="write-code" id="write-body" name="body" rows="16" required placeholder="支持 Markdown；图片粘贴 GitHub 附件地址即可"></textarea>
+  </div>
+
+  <div class="write-actions">
+    <button class="write-btn write-btn--accent" type="button" id="write-publish">去发布</button>
+    <button class="write-btn" type="button" id="write-copy">复制 Markdown</button>
+    <a class="write-alt" href="https://github.com/miva2020/miva2020.github.io/issues/new?template=post.yml" target="_blank" rel="noopener noreferrer">或用 Issue 投稿</a>
+  </div>
+
+  <p class="write-status" id="write-status" role="status" aria-live="polite">
+    链接长度上限约 7000 字符；超出时按钮会提示改用「复制 Markdown」。
+  </p>
+
+  <section class="write-result">
+    <span class="kicker">生成结果</span>
+    <p class="write-file">文件名 <code id="write-filename">—</code></p>
+    <p class="write-hint" id="write-urlhint"></p>
+    <pre class="write-output" id="write-output"></pre>
+  </section>
+</form>
+
+<script src="{{ '/assets/js/write-post.js' | relative_url }}" defer></script>

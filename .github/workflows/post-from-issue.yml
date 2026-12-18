@@ -1,0 +1,97 @@
+# ============================================================================
+# .github/workflows/post-from-issue.yml — 从 Issue 发布文章
+#
+# 触发：新建 / 编辑 / 打标签，且 issue 带 post 标签。
+# 流程：解析 issue → 写 _posts/YYYY-MM-DD-短链.md → 推送 main
+#       → 在该 issue 回复文章链接并关闭。
+# 说明：图片保留 issue 里的 GitHub 附件地址；推送后由 Pages 原生构建发布。
+# ============================================================================
+
+name: 从 Issue 发布文章
+
+on:
+  issues:
+    types: [opened, edited, labeled]
+
+permissions:
+  contents: write
+  issues: write
+
+# 同一个 issue 串行处理，避免“新建 + 打标签”两个事件并发推送
+concurrency:
+  group: post-from-issue-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: contains(github.event.issue.labels.*.name, 'post')
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 检出 main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      # 并发排队的第二个事件可能在前一个已关闭 issue 之后才开始，这里查一次实时状态
+      - name: 确认 issue 仍开启
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          state=$(gh issue view "$ISSUE" --repo "$GITHUB_REPOSITORY" --json state --jq .state)
+          if [ "$state" = "OPEN" ]; then
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "issue 已关闭，跳过"
+          fi
+
+      - name: 解析 issue 并写入 _posts
+        id: parse
+        if: steps.guard.outputs.skip != 'true'
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: python3 .github/scripts/issue_to_post.py
+
+      - name: 提交并推送
+        id: commit
+        if: steps.guard.outputs.skip != 'true' && steps.parse.outputs.error == ''
+        env:
+          POST_TITLE: ${{ steps.parse.outputs.title }}
+          ISSUE: ${{ github.event.issue.number }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add _posts
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            echo "文章内容没有变化，无需提交"
+          else
+            git commit -m "post: ${POST_TITLE} (#${ISSUE})"
+            git push origin HEAD:main
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 回复文章链接并关闭
+        if: steps.guard.outputs.skip != 'true' && steps.parse.outputs.error == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          FILENAME: ${{ steps.parse.outputs.filename }}
+          POST_URL: ${{ steps.parse.outputs.url }}
+        run: |
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "已生成 \`_posts/${FILENAME}\` 并推送到 main。Pages 构建大约一分钟后可访问：${POST_URL}"
+          gh issue close "$ISSUE" --repo "$GITHUB_REPOSITORY" --reason completed
+
+      - name: 解析失败时回复原因（保持 issue 开启）
+        if: steps.guard.outputs.skip != 'true' && steps.parse.outputs.error != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          REASON: ${{ steps.parse.outputs.error }}
+        run: |
+          BODY="这次没能生成文章：${REASON} 改好后直接编辑 issue 正文，会重新触发。"
+          gh issue comment "$ISSUE" --repo "$GITHUB_REPOSITORY" --body "$BODY"

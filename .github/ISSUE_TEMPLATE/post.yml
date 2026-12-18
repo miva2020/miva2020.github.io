@@ -1,0 +1,69 @@
+name: 投稿一篇文章
+description: 填好各段，带 post 标签提交后自动生成文章并发布
+title: "[投稿] "
+labels: ["post"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        填完直接提交即可，机器人会把这几个字段写成 `_posts/YYYY-MM-DD-短链.md`，
+        推送到 main 后在本 issue 回复文章地址并关闭。
+
+        - 正文支持 Markdown，图片直接拖进正文框，地址会保留为 GitHub 附件链接。
+        - 日期请填今天或更早，未来日期的文章 Jekyll 不会生成。
+
+  - type: input
+    id: post-title
+    attributes:
+      label: 标题
+      description: 文章标题，中文即可
+      placeholder: 例如：Jekyll 双主题踩坑记
+    validations:
+      required: true
+
+  - type: input
+    id: post-date
+    attributes:
+      label: 日期
+      description: 格式 YYYY-MM-DD，不能晚于今天
+      placeholder: "2026-12-18"
+    validations:
+      required: true
+
+  - type: input
+    id: post-categories
+    attributes:
+      label: 分类
+      description: 多个分类用英文逗号分隔，可留空
+      placeholder: 随笔, 前端
+
+  - type: input
+    id: post-tags
+    attributes:
+      label: 标签
+      description: 多个标签用英文逗号分隔，可留空
+      placeholder: Jekyll, AI
+
+  - type: textarea
+    id: post-summary
+    attributes:
+      label: 摘要
+      description: 一到两句话，写进 front matter 的 description，可留空
+      rows: 3
+
+  - type: input
+    id: post-slug
+    attributes:
+      label: 英文短链
+      description: 可选。只支持小写字母、数字、连字符；留空时按标题生成，中文标题会用日期 + 短哈希兜底
+      placeholder: jekyll-theme-notes
+
+  - type: textarea
+    id: post-body
+    attributes:
+      label: 正文
+      description: 支持 Markdown；图片直接拖进来会保留 GitHub 附件地址。正文放在最后，机器人会把「正文」之后的内容全部收进文章
+      render: markdown
+      rows: 12
+    validations:
+      required: true

@@ -1,0 +1,193 @@
+// ============================================================
+// _sass/write.scss — 写文章页（/write/）表单
+// 作用：表单字段、按钮、生成结果预览。
+// 依赖：tokens.scss 的字号/间距/圆角，theme-*.scss 的颜色（两套主题自动适配）。
+// 规则：与全站一致，细线代替阴影，动效只用 200/300ms。
+// ============================================================
+
+.write-form {
+  max-width: 760px;
+  padding-bottom: var(--space-4);
+}
+
+.write-field {
+  margin-bottom: var(--space-3);
+}
+
+.write-field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 var(--space-3);
+}
+
+.write-field label {
+  display: block;
+  font-size: var(--fs-6);
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin-bottom: var(--space-1);
+}
+
+.write-field input,
+.write-field textarea {
+  width: 100%;
+  padding: 10px var(--space-2);
+  font-family: var(--font-body);
+  font-size: var(--fs-5);
+  line-height: var(--lh-body);
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-1);
+  transition: border-color var(--dur-hover) var(--ease-out);
+}
+
+.write-field textarea {
+  resize: vertical;
+  min-height: 88px;
+}
+
+.write-field input::placeholder,
+.write-field textarea::placeholder {
+  color: var(--text-muted);
+  opacity: 0.7;
+}
+
+.write-field input:focus,
+.write-field textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+// 正文：等宽字体，方便对齐 Markdown
+.write-field .write-code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: var(--fs-6);
+  line-height: 1.7;
+}
+
+.write-hint {
+  margin-top: var(--space-1);
+  font-size: var(--fs-6);
+  color: var(--text-muted);
+}
+
+.write-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.write-btn {
+  padding: 10px var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--fs-6);
+  letter-spacing: 0.04em;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-full);
+  cursor: pointer;
+  transition: color var(--dur-hover) var(--ease-out),
+              border-color var(--dur-hover) var(--ease-out),
+              background-color var(--dur-hover) var(--ease-out);
+}
+
+.write-btn:hover {
+  border-color: var(--text-muted);
+  background: var(--hover-bg);
+}
+
+.write-btn--accent {
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.write-btn--accent:hover {
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-color: var(--accent);
+  opacity: 0.88;
+}
+
+.write-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.write-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.write-alt {
+  font-size: var(--fs-6);
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--rule);
+  padding-bottom: 1px;
+}
+
+.write-alt:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.write-status {
+  margin-top: var(--space-3);
+  font-size: var(--fs-6);
+  color: var(--text-muted);
+  min-height: 1.6em;
+}
+
+.write-status[data-state="ok"] { color: var(--text); }
+
+.write-status[data-state="error"] {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+// ---- 生成结果 ----
+.write-result {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+
+.write-file {
+  margin-top: var(--space-2);
+  font-size: var(--fs-6);
+  color: var(--text-muted);
+}
+
+.write-file code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  color: var(--text);
+  word-break: break-all;
+}
+
+.write-output {
+  margin-top: var(--space-2);
+  padding: var(--space-2);
+  max-height: 320px;
+  overflow: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: var(--fs-6);
+  line-height: 1.7;
+  color: var(--text);
+  background: var(--code-bg);
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius-1);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+@media (max-width: 768px) {
+  .write-field-row {
+    grid-template-columns: 1fr;
+  }
+}
