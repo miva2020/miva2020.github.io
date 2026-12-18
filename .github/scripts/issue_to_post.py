@@ -140,7 +140,9 @@ def main():
         "---",
         "layout: post",
         f"title: {yaml_string(title)}",
-        f"date: {post_date.isoformat()} 00:00:00 +0800",
+        # 不写时区：按构建机本地时区算零点，UTC（GitHub Pages）与 +0800（本地）都落在同一天，
+        # 永久链接的日期和 issue 里填的日期一致，也不会被 future 规则过滤掉
+        f"date: {post_date.isoformat()} 00:00:00",
     ]
     categories = split_list(clean(fields.get("categories")))
     if categories:

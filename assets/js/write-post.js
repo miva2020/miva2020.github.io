@@ -115,7 +115,9 @@
       "---",
       "layout: post",
       "title: " + yamlString(title),
-      "date: " + date + " 00:00:00 +0800"
+      // 不写时区：按构建机本地时区算零点，UTC（GitHub Pages）与 +0800（本地）都落在同一天，
+      // 永久链接的日期和用户选的日期一致，也不会被 future 规则过滤掉
+      "date: " + date + " 00:00:00"
     ];
     if (categories.length) {
       lines.push("categories: [" + categories.map(yamlString).join(", ") + "]");
